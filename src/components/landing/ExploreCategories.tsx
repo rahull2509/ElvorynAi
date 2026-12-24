@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, CheckCircle2, Layers, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Check, CheckCircle2, Layers, Sparkles } from 'lucide-react';
 import { clsx } from 'clsx';
 
 interface CategorySpec {
@@ -17,89 +17,89 @@ const CATEGORIES: CategorySpec[] = [
   {
     id: 'saas',
     label: 'SaaS Applications',
-    headline: 'Multi-view customer workspaces built around live workflows',
+    headline: 'Structured workspaces for multi-tab customer apps',
     description:
-      'Generate structured SaaS interfaces with navigation views, operational KPIs, interactive item filtering, and persistent styling.',
+      'Start with a navigation shell, summary metric cards, live client-side search, and clickable status rows you can customize in code.',
     prompt:
-      'Build a modern SaaS subscription platform with workspace cohorts, usage metrics, billing overview tabs, and interactive report filters.',
-    layers: ['Tab Navigation Shell', 'KPI Metric Cards', 'Live Search & Filter', 'Design Tokens'],
+      'Build a SaaS subscription workspace with active account metrics, retention cards, billing tabs, and interactive report filtering.',
+    layers: ['Tab Navigation', 'Metric Strip', 'Search Filter', 'CSS Tokens'],
     accent: '#2353E8',
   },
   {
     id: 'dashboards',
     label: 'Dashboards',
-    headline: 'Clear operational telemetry with crisp information hierarchy',
+    headline: 'Operational views organized around clear KPIs',
     description:
-      'Turn metric requirements into clean executive dashboards with KPI cards, status tags, and interactive drilldown lists.',
+      'Generate a clean dashboard starter with four summary metric cards, view tabs, and an interactive list you can search and extend.',
     prompt:
-      'Build an executive analytics dashboard with revenue growth metrics, latency watchlists, cohort rows, and instant view filtering.',
-    layers: ['Executive Summary Strip', 'Status Watchlist', 'Interactive Filtering', 'Responsive Grid'],
+      'Build an analytics dashboard with active workspace counts, retention metrics, latency watchlists, and interactive view filtering.',
+    layers: ['KPI Cards', 'Watchlist Rows', 'Instant Search', 'Responsive Grid'],
     accent: '#0F8A64',
   },
   {
     id: 'ecommerce',
     label: 'Ecommerce',
-    headline: 'Editorial product storefronts with interactive catalog state',
+    headline: 'Minimal product catalogs with quick item creation',
     description:
-      'Craft light, tactile product showcases with curated collection tabs, live filtering, and instant custom product additions.',
+      'Kick off a storefront interface featuring collection tabs, stock tags, search filtering, and clickable product items.',
     prompt:
-      'Create an editorial ecommerce storefront for minimalist home objects with collection tabs, stock badges, search filtering, and bag state.',
-    layers: ['Editorial Hero Header', 'Collection Navigation', 'Catalog List & Badges', 'Interactive Cart State'],
+      'Create an editorial ecommerce storefront for minimalist home objects with collection tabs, stock badges, search filtering, and quick add.',
+    layers: ['Storefront Header', 'Collection Tabs', 'Catalog Rows', 'Editable Theme'],
     accent: '#E8522E',
   },
   {
     id: 'websites',
     label: 'Websites',
-    headline: 'Expressive product sites and editorial landing pages',
+    headline: 'Clean web interfaces ready for your own copy',
     description:
-      'Describe your audience, offering, and structure to generate clean, responsive web pages with custom typography tokens.',
+      'Turn a plain-language brief into a responsive starter page with editable headings, modular rows, and a clean CSS variable palette.',
     prompt:
-      'Build a modern studio website for an architectural lighting company with collections, project highlights, and interactive inquiry filtering.',
-    layers: ['Hero Composition', 'Structured Sections', 'Responsive Layout', 'Editable Copy Tokens'],
+      'Build a modern studio website for an architectural lighting studio with collections, project highlights, and searchable items.',
+    layers: ['Hero Header', 'Section Tabs', 'Editable Copy', 'Responsive Layout'],
     accent: '#12131A',
   },
   {
     id: 'ai-apps',
     label: 'AI Applications',
-    headline: 'Focused assistant interfaces and prompt-centric workflows',
+    headline: 'Focused frontends for assistant tools and workflows',
     description:
-      'Prototype AI tools with structured prompt surfaces, modular output panels, and live state updates.',
+      'Prototype a clean workspace shell with module tabs, interactive item toggles, and room to wire your own endpoints later.',
     prompt:
-      'Create an AI knowledge assistant workspace with prompt modules, recent output threads, live search filtering, and quick action triggers.',
-    layers: ['Assistant Header', 'Modular Stream', 'Interactive State', 'Clean Prompt Surface'],
+      'Create an AI knowledge workspace with prompt module tabs, recent summary items, live search filtering, and quick item creation.',
+    layers: ['Workspace Shell', 'Module Tabs', 'Filterable Feed', 'Clean Markup'],
     accent: '#2353E8',
   },
   {
     id: 'admin',
     label: 'Admin Panels',
-    headline: 'Structured moderation and operations control surfaces',
+    headline: 'Readable operational queues and status lists',
     description:
-      'Organize accounts, queues, and operational tasks inside clean tabular views with rapid search and status toggles.',
+      'Lay out moderation queues, workspace records, and quick status toggles in a responsive layout without starting from a blank file.',
     prompt:
-      'Build an operations admin panel to manage active workspaces, review flagged items, toggle approval status, and add operational notes.',
-    layers: ['Operations Header', 'Status Toggle Rows', 'Quick Search', 'Audit Badges'],
+      'Build an operations admin panel to track active workspaces, filter flagged entries, toggle status, and add operational notes.',
+    layers: ['Admin Header', 'Status Toggles', 'Quick Search', 'Badge Tags'],
     accent: '#D98A1A',
   },
   {
     id: 'portfolios',
     label: 'Portfolios',
-    headline: 'Typographic case-study archives for designers and studios',
+    headline: 'Editorial case-study indexes for studios and makers',
     description:
-      'Showcase disciplines, selected works, and availability in a refined editorial portfolio you can customize in seconds.',
+      'Present selected works, discipline tabs, and availability cues in a clean layout you can restyle directly via visual tokens.',
     prompt:
-      'Build a responsive creative portfolio website with selected digital and print case studies, discipline filters, and Q1 booking status.',
-    layers: ['Editorial Bio Strip', 'Case Study Archive', 'Discipline Tabs', 'Custom Palette'],
+      'Build a responsive creative portfolio website with selected digital and print case studies, discipline tabs, and availability summary.',
+    layers: ['Editorial Header', 'Work Index', 'Discipline Tabs', 'Token Styling'],
     accent: '#12131A',
   },
   {
     id: 'internal',
     label: 'Internal Tools',
-    headline: 'Fast sprint boards, trackers, and team utilities',
+    headline: 'Lightweight sprint boards and team trackers',
     description:
-      'Spin up purpose-built tools for engineering, ops, and product teams without spending days configuring frontend boilerplate.',
+      'Scaffold a task or release tracker with progress cards, priority tags, click-to-complete rows, and an inline add button.',
     prompt:
-      'Build an internal sprint and release tracker with task progress cards, priority tags, click-to-complete rows, and quick task creation.',
-    layers: ['Sprint Progress Strip', 'Priority Badges', 'One-Click Status Toggle', 'Task Creator'],
+      'Build an internal sprint tracker with progress metrics, priority labels, click-to-complete task rows, and quick task creation.',
+    layers: ['Progress Strip', 'Priority Badges', 'Completion Toggle', 'Task Adder'],
     accent: '#0F8A64',
   },
 ];
@@ -111,9 +111,9 @@ const CategoryPreviewVisual: React.FC<{ category: CategorySpec }> = ({ category 
         <div className="space-y-3">
           <div className="grid grid-cols-3 gap-2.5">
             {[
-              { label: 'MRR', val: '$84.9K', delta: '+21%' },
+              { label: 'Monthly Vol.', val: '$84.9K', delta: '+21%' },
               { label: 'Retention', val: '118%', delta: '+3.1%' },
-              { label: 'P95 Latency', val: '142ms', delta: '-18ms' },
+              { label: 'Median Resp.', val: '142ms', delta: '-18ms' },
             ].map((k) => (
               <div key={k.label} className="rounded-xl bg-porcelain border border-ink/[0.08] p-3">
                 <div className="text-[10.5px] text-graphite">{k.label}</div>
@@ -124,8 +124,8 @@ const CategoryPreviewVisual: React.FC<{ category: CategorySpec }> = ({ category 
           </div>
           <div className="rounded-xl bg-porcelain border border-ink/[0.08] p-3.5">
             <div className="flex items-center justify-between text-[11px] font-medium text-graphite mb-3">
-              <span>Weekly Velocity</span>
-              <span className="font-mono text-jade">Live Telemetry</span>
+              <span>Sample Activity Bars</span>
+              <span className="font-mono text-graphite/80">Illustrative</span>
             </div>
             <div className="flex items-end gap-2 h-24">
               {[38, 52, 46, 68, 62, 84, 78, 94].map((h, i) => (
@@ -176,7 +176,7 @@ const CategoryPreviewVisual: React.FC<{ category: CategorySpec }> = ({ category 
           <div className="flex items-baseline justify-between border-b border-ink/[0.08] pb-2.5">
             <span className="font-serif italic text-[22px] text-ink">Atelier Mono</span>
             <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-graphite">
-              Selected Index 24–26
+              Sample Archive
             </span>
           </div>
           {[
@@ -207,11 +207,11 @@ const CategoryPreviewVisual: React.FC<{ category: CategorySpec }> = ({ category 
                 style={{ backgroundColor: category.accent }}
               />
               <span className="font-display font-semibold text-[14px] text-ink">
-                {category.label} Workspace
+                {category.label} Starter
               </span>
             </div>
             <span className="font-mono text-[10.5px] px-2 py-0.5 rounded-full bg-limestone text-ink">
-              Interactive
+              Blueprint
             </span>
           </div>
           <div className="space-y-2">
@@ -228,7 +228,7 @@ const CategoryPreviewVisual: React.FC<{ category: CategorySpec }> = ({ category 
                   <span className="text-[12.5px] font-medium text-ink">{layer}</span>
                 </div>
                 <span className="font-mono text-[10px] text-graphite">
-                  Module 0{idx + 1}
+                  Part 0{idx + 1}
                 </span>
               </div>
             ))}
@@ -244,7 +244,14 @@ interface ExploreCategoriesProps {
 
 export const ExploreCategories: React.FC<ExploreCategoriesProps> = ({ onUsePrompt }) => {
   const [selectedId, setSelectedId] = useState<string>(CATEGORIES[0].id);
+  const [justUsedId, setJustUsedId] = useState<string | null>(null);
   const current = CATEGORIES.find((c) => c.id === selectedId) ?? CATEGORIES[0];
+
+  const handleUsePrompt = () => {
+    setJustUsedId(current.id);
+    onUsePrompt(current.prompt);
+    window.setTimeout(() => setJustUsedId(null), 1400);
+  };
 
   return (
     <section
@@ -256,18 +263,18 @@ export const ExploreCategories: React.FC<ExploreCategoriesProps> = ({ onUsePromp
           <div>
             <span className="inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.16em] text-cobalt font-medium">
               <span className="w-6 h-px bg-cobalt" />
-              Explore What You Can Build
+              Explore Blueprints
             </span>
             <h2 className="mt-3 font-display font-semibold text-ink tracking-[-0.03em] leading-[1.08] text-[32px] sm:text-[44px] max-w-[19ch]">
-              Tailored architectures for every{' '}
+              What are we{' '}
               <span className="font-serif italic font-normal text-vermilion">
-                kind of product.
+                building today?
               </span>
             </h2>
           </div>
           <p className="text-[15.5px] text-graphite max-w-[44ch] leading-relaxed">
-            Pick a category to inspect the generated structure and send its
-            example prompt straight into the hero composer.
+            Pick a category to see an illustrative preview of its starter layout
+            and send its sample prompt straight into the hero composer.
           </p>
         </div>
 
@@ -342,7 +349,7 @@ export const ExploreCategories: React.FC<ExploreCategoriesProps> = ({ onUsePromp
                 <div className="flex items-center justify-between mb-2">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-vermilion font-semibold">
                     <Sparkles className="w-3 h-3" />
-                    Example Prompt
+                    Sample Prompt
                   </span>
                 </div>
                 <p className="text-[14px] leading-relaxed text-ink font-medium">
@@ -350,30 +357,39 @@ export const ExploreCategories: React.FC<ExploreCategoriesProps> = ({ onUsePromp
                 </p>
                 <button
                   type="button"
-                  onClick={() => onUsePrompt(current.prompt)}
+                  onClick={handleUsePrompt}
                   className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-ink text-porcelain px-4 py-2 text-[13px] font-medium hover:bg-[#1E202C] transition-colors"
                 >
-                  <span>Use This Prompt</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  {justUsedId === current.id ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-jade" />
+                      <span>Sent to Composer</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Use This Prompt</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </>
+                  )}
                 </button>
               </div>
             </div>
 
-            {/* Right Bespoke Interactive Miniature */}
+            {/* Right Illustrative Preview */}
             <div className="lg:col-span-6 rounded-2xl bg-alabaster/80 border border-ink/[0.08] p-5 sm:p-6 architectural-grid-fine flex flex-col justify-between">
-              <div className="flex items-center justify-between mb-4">
-                <span className="font-mono text-[11px] text-graphite">
-                  preview / {current.id}.app
+              <div className="flex items-center justify-between gap-2 mb-4">
+                <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-graphite">
+                  Illustrative Example · {current.label}
                 </span>
                 <span
-                  className="w-2.5 h-2.5 rounded-full"
+                  className="w-2.5 h-2.5 rounded-full shrink-0"
                   style={{ backgroundColor: current.accent }}
                 />
               </div>
               <CategoryPreviewVisual category={current} />
               <div className="mt-4 pt-3 border-t border-ink/[0.07] flex items-center justify-between font-mono text-[11px] text-graphite">
-                <span>Editable HTML / CSS / JS</span>
-                <span>Live Preview Ready</span>
+                <span>Sample layout visual</span>
+                <span>Generates HTML / CSS / JS</span>
               </div>
             </div>
           </motion.div>

@@ -9,54 +9,40 @@ import {
   Loader2,
   Plus,
   ShoppingBag,
-  Sparkles,
 } from 'lucide-react';
 import { clsx } from 'clsx';
 import { MagneticButton } from '../ui/MagneticButton';
 
 export const EXAMPLE_PROMPTS = [
   {
-    label: 'Website',
+    label: 'Portfolio Site',
     dotColor: '#12131A',
     icon: AppWindow,
     prompt:
-      'Build a responsive portfolio website with editorial typography, selected case studies, discipline filters, and project inquiry highlights.',
+      'Build a responsive portfolio website with selected case studies, discipline tabs, and searchable project highlights.',
   },
   {
-    label: 'SaaS apps',
+    label: 'Project Tracker',
     dotColor: '#0F8A64',
     icon: Layers,
     prompt:
-      'Build a project management application with sprint progress tracking, task status toggling, priority badges, and quick task creation.',
+      'Build a project management workspace with sprint progress cards, priority labels, status toggles, and quick task creation.',
   },
   {
-    label: 'Dashboard',
+    label: 'Analytics Dashboard',
     dotColor: '#2353E8',
     icon: BarChart3,
     prompt:
-      'Build a modern SaaS analytics dashboard with workspace usage cohorts, revenue metrics, latency monitoring, and interactive report filtering.',
+      'Build a SaaS analytics dashboard with workspace usage metrics, retention cards, latency watchlists, and report filtering.',
   },
   {
-    label: 'Ecommerce',
+    label: 'Storefront',
     dotColor: '#E8522E',
     icon: ShoppingBag,
     prompt:
-      'Create an ecommerce platform with curated editorial product listings, interactive bag state, live category filtering, and clean checkout summary.',
-  },
-  {
-    label: 'AI CRM',
-    dotColor: '#D98A1A',
-    icon: Sparkles,
-    prompt:
-      'Create an AI-powered CRM with weighted deal pipeline metrics, account signals, deal stage filters, and follow-up tracking.',
+      'Create an ecommerce storefront with curated product listings, collection tabs, live search filtering, and quick product additions.',
   },
 ];
-
-const STYLE_DIRECTIONS = [
-  { id: 'editorial', label: 'Editorial Light' },
-  { id: 'saas', label: 'Crisp SaaS' },
-  { id: 'minimal', label: 'Minimal Studio' },
-] as const;
 
 interface PromptComposerProps {
   value: string;
@@ -85,13 +71,12 @@ export const PromptComposer: React.FC<PromptComposerProps> = ({
   const ref = textareaRef ?? internalRef;
   const menuRef = useRef<HTMLDivElement>(null);
   const [starterMenuOpen, setStarterMenuOpen] = useState(false);
-  const [stylePreset, setStylePreset] = useState<(typeof STYLE_DIRECTIONS)[number]['id']>('editorial');
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     el.style.height = 'auto';
-    el.style.height = `${Math.min(Math.max(el.scrollHeight, 88), 200)}px`;
+    el.style.height = `${Math.min(Math.max(el.scrollHeight, 92), 210)}px`;
   }, [value, ref]);
 
   useEffect(() => {
@@ -101,8 +86,15 @@ export const PromptComposer: React.FC<PromptComposerProps> = ({
         setStarterMenuOpen(false);
       }
     };
+    const onEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setStarterMenuOpen(false);
+    };
     window.addEventListener('mousedown', onOutsideClick);
-    return () => window.removeEventListener('mousedown', onOutsideClick);
+    window.addEventListener('keydown', onEscape);
+    return () => {
+      window.removeEventListener('mousedown', onOutsideClick);
+      window.removeEventListener('keydown', onEscape);
+    };
   }, [starterMenuOpen]);
 
   const trimmed = value.trim();
@@ -121,16 +113,8 @@ export const PromptComposer: React.FC<PromptComposerProps> = ({
     }
   };
 
-  const handleStyleSelect = (preset: (typeof STYLE_DIRECTIONS)[number]) => {
-    setStylePreset(preset.id);
-    if (trimmed.length > 0 && !trimmed.toLowerCase().includes(preset.label.toLowerCase())) {
-      onChange(`${trimmed.replace(/\s*\(Style:.*?\)$/i, '')} (Style: ${preset.label})`);
-    }
-    ref.current?.focus();
-  };
-
   return (
-    <div className="w-full max-w-[780px] mx-auto">
+    <div className="w-full max-w-[760px] mx-auto">
       <form
         onSubmit={handleSubmit}
         className={clsx(
@@ -141,30 +125,8 @@ export const PromptComposer: React.FC<PromptComposerProps> = ({
             : 'ring-[5px] ring-white/25 border border-white/90 focus-within:ring-white/55'
         )}
       >
-        {/* Style direction presets */}
-        <div className="flex items-center justify-end px-5 sm:px-6 pt-3.5 pb-1">
-          <div className="flex items-center gap-1 rounded-full bg-alabaster border border-ink/[0.07] p-0.5">
-            {STYLE_DIRECTIONS.map((preset) => (
-              <button
-                key={preset.id}
-                type="button"
-                disabled={isSubmitting}
-                onClick={() => handleStyleSelect(preset)}
-                className={clsx(
-                  'px-2.5 py-0.5 rounded-full text-[11px] font-medium transition-colors',
-                  stylePreset === preset.id
-                    ? 'bg-ink text-porcelain'
-                    : 'text-graphite hover:text-ink'
-                )}
-              >
-                {preset.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
         {/* Multiline Textarea */}
-        <div className="px-5 sm:px-6 pt-4 pb-2">
+        <div className="px-5 sm:px-6 pt-5 pb-2">
           <label htmlFor="elvoryn-prompt-input" className="sr-only">
             Describe the application you want to build
           </label>
@@ -203,7 +165,7 @@ export const PromptComposer: React.FC<PromptComposerProps> = ({
           </div>
         )}
 
-        {/* Bottom bar with Starter Templates + Vermilion Start Building CTA */}
+        {/* Bottom bar with Starter Prompts + Vermilion Start Building CTA */}
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 pb-4 pt-2">
           <div className="relative flex items-center gap-3" ref={menuRef}>
             <button
@@ -233,7 +195,10 @@ export const PromptComposer: React.FC<PromptComposerProps> = ({
             </button>
 
             {starterMenuOpen && (
-              <div className="absolute left-0 bottom-11 z-30 w-64 rounded-2xl bg-white border border-ink/12 shadow-elevated p-2 text-left">
+              <div
+                role="menu"
+                className="absolute left-0 bottom-11 z-30 w-64 rounded-2xl bg-white border border-ink/12 shadow-elevated p-2 text-left"
+              >
                 <div className="px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-graphite">
                   Starter Blueprints
                 </div>
@@ -243,6 +208,7 @@ export const PromptComposer: React.FC<PromptComposerProps> = ({
                     <button
                       key={item.label}
                       type="button"
+                      role="menuitem"
                       onClick={() => {
                         onChange(item.prompt);
                         setStarterMenuOpen(false);
@@ -283,7 +249,7 @@ export const PromptComposer: React.FC<PromptComposerProps> = ({
         </div>
       </form>
 
-      {/* Centered ElvorynAi suggestion pills with micro color accents */}
+      {/* Centered starter prompt suggestions */}
       <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
         {EXAMPLE_PROMPTS.map((item) => {
           const Icon = item.icon;

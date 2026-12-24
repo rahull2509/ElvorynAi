@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, FolderKanban, Menu, X } from 'lucide-react';
 import { clsx } from 'clsx';
 import { ElvorynLogo } from '../brand/ElvorynLogo';
 import { MagneticButton } from '../ui/MagneticButton';
+import PillNav, { type PillNavItem } from '../ui/PillNav';
 import { useAuth } from '../../context/AuthContext';
 import { scrollToSection } from '../../hooks/useSmoothScroll';
 
@@ -14,10 +15,10 @@ interface LandingNavbarProps {
 
 const NAV_ITEMS = [
   { id: 'product', label: 'Product' },
-  { id: 'capabilities', label: 'Features' },
   { id: 'explore', label: 'Explore' },
   { id: 'how-it-works', label: 'How It Works' },
-  { id: 'why', label: 'Developers' },
+  { id: 'showcase', label: 'Examples' },
+  { id: 'why', label: 'Why ElvorynAi' },
 ];
 
 export const LandingNavbar: React.FC<LandingNavbarProps> = ({
@@ -28,36 +29,52 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState<string>('product');
   const [mobileOpen, setMobileOpen] = useState(false);
+  const manualScrollUntilRef = useRef<number>(0);
+
+  const pillItems = useMemo<PillNavItem[]>(
+    () => NAV_ITEMS.map((item) => ({ label: item.label, href: `#${item.id}` })),
+    []
+  );
 
   useEffect(() => {
-    const onScroll = () => {
+    let rafId = 0;
+
+    const updateActiveSection = () => {
+      rafId = 0;
       setScrolled(window.scrollY > 48);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
-  useEffect(() => {
-    const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
-      Boolean
-    ) as HTMLElement[];
-    if (sections.length === 0) return;
+      if (Date.now() < manualScrollUntilRef.current) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveId(visible[0].target.id);
+      const triggerY = Math.min(window.innerHeight * 0.35, 320);
+      let currentId = NAV_ITEMS[0].id;
+
+      for (const item of NAV_ITEMS) {
+        const el = document.getElementById(item.id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= triggerY) {
+          currentId = item.id;
         }
-      },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
-    );
+      }
 
-    sections.forEach((sec) => observer.observe(sec));
-    return () => observer.disconnect();
+      setActiveId((prev) => (prev === currentId ? prev : currentId));
+    };
+
+    const scheduleUpdate = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(updateActiveSection);
+      }
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+    };
   }, []);
 
   useEffect(() => {
@@ -71,6 +88,8 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
   const handleNavClick = (id: string) => {
     setMobileOpen(false);
     setActiveId(id);
+    // Lock scroll-spy briefly so smooth scrolling doesn't jitter intermediate tabs
+    manualScrollUntilRef.current = Date.now() + 950;
     scrollToSection(id);
   };
 
@@ -81,8 +100,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
         scrolled ? 'pt-3 px-4 sm:px-6' : 'pt-4 sm:pt-5 px-4 sm:px-8'
       )}
     >
-      <nav
-        aria-label="Primary Navigation"
+      <div
         className={clsx(
           'mx-auto flex items-center justify-between transition-all duration-300',
           scrolled
@@ -102,37 +120,52 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
           <ElvorynLogo size="md" tone={scrolled ? 'dark' : 'light'} />
         </a>
 
-        {/* Desktop Links inside subtle glass rail at top, solid porcelain rail on scroll */}
-        <ul
-          className={clsx(
-            'hidden lg:flex items-center gap-1 rounded-full px-1.5 py-1 transition-all duration-300 border',
-            scrolled
-              ? 'bg-porcelain/75 border-ink/[0.07]'
-              : 'bg-white/[0.12] border-white/25 backdrop-blur-md'
-          )}
-        >
-          {NAV_ITEMS.map((item) => {
-            const isActive = activeId === item.id;
-            return (
-              <li key={item.id}>
-                <button
-                  type="button"
-                  onClick={() => handleNavClick(item.id)}
-                  className={clsx(
-                    'px-3.5 py-1.5 rounded-full text-[13.5px] font-medium transition-all duration-200',
-                    scrolled
-                      ? isActive
-                        ? 'bg-ink text-porcelain'
-                        : 'text-graphite hover:text-ink hover:bg-ink/[0.045]'
-                      : 'text-white/90 hover:text-white hover:bg-white/15'
-                  )}
-                >
-                  {item.label}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+        {/* Desktop React Bits PillNav with elastic spring glide + clip-path ink inversion */}
+        <div className="hidden lg:flex items-center">
+          <PillNav
+            items={pillItems}
+            activeHref={`#${activeId}`}
+            onItemClick={(item, _idx, event) => {
+              event.preventDefault();
+              if (item.href?.startsWith('#')) {
+                handleNavClick(item.href.slice(1));
+              }
+            }}
+            theme={scrolled ? 'light' : 'dark'}
+            size="sm"
+            surface="glass"
+            itemStyle="plain"
+            hoverEffect="glide"
+            indicator="pill"
+            bounce={0.35}
+            stretch={0.55}
+            intro={false}
+            collapse="never"
+            barColor={scrolled ? 'rgba(255, 255, 255, 0.92)' : 'rgba(255, 255, 255, 0.16)'}
+            textColor={scrolled ? 'rgba(18, 19, 26, 0.68)' : 'rgba(255, 255, 255, 0.92)'}
+            highlightColor={scrolled ? '#12131A' : '#FFFFFF'}
+            highlightTextColor={scrolled ? '#FFFFFF' : '#12131A'}
+            ariaLabel="Primary Navigation"
+            style={
+              {
+                '--pn-h': '40px',
+                '--pn-inner': '32px',
+                '--pn-pad': '4px',
+                '--pn-x': '15px',
+                '--pn-font': '13.5px',
+                '--pn-shadow': scrolled
+                  ? '0 2px 10px -4px rgba(18, 19, 26, 0.08)'
+                  : '0 8px 24px -10px rgba(14, 52, 130, 0.24)',
+                '--pn-edge': scrolled
+                  ? 'rgba(18, 19, 26, 0.08)'
+                  : 'rgba(255, 255, 255, 0.28)',
+                '--pn-rim': scrolled
+                  ? 'rgba(255, 255, 255, 0.9)'
+                  : 'rgba(255, 255, 255, 0.35)',
+              } as React.CSSProperties
+            }
+          />
+        </div>
 
         {/* Right Actions */}
         <div className="hidden md:flex items-center gap-2.5">
@@ -172,18 +205,16 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
               </MagneticButton>
             </>
           ) : (
-            <>
-              <MagneticButton
-                size="sm"
-                variant={scrolled ? 'primary' : 'secondary'}
-                onClick={() => onOpenAuth('signup')}
-              >
-                <span>Sign Up</span>
-                <ArrowRight
-                  className={clsx('w-3.5 h-3.5', scrolled ? 'text-white' : 'text-vermilion')}
-                />
-              </MagneticButton>
-            </>
+            <MagneticButton
+              size="sm"
+              variant={scrolled ? 'primary' : 'secondary'}
+              onClick={() => onOpenAuth('signup')}
+            >
+              <span>Sign Up</span>
+              <ArrowRight
+                className={clsx('w-3.5 h-3.5', scrolled ? 'text-white' : 'text-vermilion')}
+              />
+            </MagneticButton>
           )}
         </div>
 
@@ -202,7 +233,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
         >
           {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
-      </nav>
+      </div>
 
       {/* Mobile Drawer */}
       {mobileOpen && (

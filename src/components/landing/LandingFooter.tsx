@@ -22,22 +22,23 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({
           <div className="md:col-span-5">
             <ElvorynLogo size="md" showTagline />
             <p className="mt-4 text-[14.5px] leading-relaxed text-graphite max-w-[38ch]">
-              An AI-powered application development environment for turning
-              natural-language ideas into editable, previewable web software.
+              A web application studio for turning short briefs into editable
+              HTML, CSS, and JavaScript starter projects with visual controls
+              and a sandboxed live preview.
             </p>
           </div>
 
           <div className="md:col-span-3">
             <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-graphite font-semibold mb-3.5">
-              Platform
+              Sections
             </h3>
             <ul className="space-y-2.5 text-[14px] text-ink/85">
               {[
-                { id: 'product', label: 'Product Studio' },
-                { id: 'capabilities', label: 'Capabilities' },
-                { id: 'explore', label: 'Explore Categories' },
+                { id: 'product', label: 'Product' },
+                { id: 'explore', label: 'Explore' },
                 { id: 'how-it-works', label: 'How It Works' },
-                { id: 'showcase', label: 'Example Projects' },
+                { id: 'showcase', label: 'Examples' },
+                { id: 'why', label: 'Why ElvorynAi' },
               ].map((link) => (
                 <li key={link.id}>
                   <button
@@ -92,7 +93,7 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({
                       onClick={() => onOpenAuth('signup')}
                       className="hover:text-vermilion transition-colors"
                     >
-                      Create Account
+                      Sign Up
                     </button>
                   </li>
                 </>
@@ -104,7 +105,7 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({
         <div className="mt-12 pt-6 border-t border-ink/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[12.5px] text-graphite">
           <span>© {new Date().getFullYear()} ElvorynAi. All rights reserved.</span>
           <span className="font-mono text-[11.5px]">
-            Describe your idea · Build your application · Refine with AI
+            Dream it · Prompt it · Build it
           </span>
         </div>
       </div>

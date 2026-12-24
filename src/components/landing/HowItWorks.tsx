@@ -9,9 +9,9 @@ const STEPS = [
   {
     num: '01',
     title: 'Describe',
-    subtitle: 'Tell ElvorynAi what you want to build.',
+    subtitle: 'Write what you want to build.',
     detail:
-      'Start from a natural-language brief—the audience, workflow, views, and style direction you have in mind.',
+      'Enter a short brief in the hero composer—or pick a starter template—describing the kind of interface and workflow you need.',
     accent: '#E8522E',
     schematic: (
       <svg viewBox="0 0 180 86" fill="none" className="w-full h-20" aria-hidden="true">
@@ -26,9 +26,9 @@ const STEPS = [
   {
     num: '02',
     title: 'Generate',
-    subtitle: 'AI transforms your idea into an application.',
+    subtitle: 'Scaffold a structured starter blueprint.',
     detail:
-      'Your prompt is parsed into structured interface markup, responsive styles, interactive script logic, and project config.',
+      'ElvorynAi classifies your brief into a matching category blueprint and writes four editable files—index.html, styles.css, app.js, and config JSON—to your project.',
     accent: '#2353E8',
     schematic: (
       <svg viewBox="0 0 180 86" fill="none" className="w-full h-20" aria-hidden="true">
@@ -43,9 +43,9 @@ const STEPS = [
   {
     num: '03',
     title: 'Refine',
-    subtitle: 'Improve the result through AI-assisted development.',
+    subtitle: 'Shape the layout, tokens, or source code.',
     detail:
-      'Iterate in plain language, adjust visual tokens directly, or edit any source file in the built-in code editor.',
+      'Use guided refinement prompts to update colors, corner radius, headings, or sections—or edit visual tokens and raw source files directly.',
     accent: '#D98A1A',
     schematic: (
       <svg viewBox="0 0 180 86" fill="none" className="w-full h-20" aria-hidden="true">
@@ -60,9 +60,9 @@ const STEPS = [
   {
     num: '04',
     title: 'Preview',
-    subtitle: 'Inspect and interact with your application.',
+    subtitle: 'Test interactions across viewports.',
     detail:
-      'Verify every click, filter, and responsive breakpoint live inside the workspace before continuing to iterate.',
+      'Inspect your project inside the sandboxed live preview, test search and click states, and switch desktop, tablet, and mobile frames as you save.',
     accent: '#0F8A64',
     schematic: (
       <svg viewBox="0 0 180 86" fill="none" className="w-full h-20" aria-hidden="true">
@@ -126,9 +126,9 @@ export const HowItWorks: React.FC = () => {
             How It Works
           </span>
           <h2 className="mt-3 font-display font-semibold text-ink tracking-[-0.03em] leading-[1.07] text-[32px] sm:text-[46px]">
-            Four deliberate steps from{' '}
+            From first thought to{' '}
             <span className="font-serif italic font-normal text-cobalt">
-              concept to live app.
+              first version.
             </span>
           </h2>
         </div>

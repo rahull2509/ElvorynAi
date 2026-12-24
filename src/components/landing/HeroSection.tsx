@@ -96,7 +96,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <section
       id="top"
       ref={sectionRef}
-      className="relative min-h-[90vh] sm:min-h-[94vh] flex flex-col justify-center items-center pt-28 sm:pt-32 pb-20 sm:pb-24 overflow-hidden"
+      className="relative min-h-[88vh] sm:min-h-[92vh] flex flex-col justify-center items-center pt-28 sm:pt-32 pb-20 sm:pb-24 overflow-hidden"
     >
       {/* GradientWaves WebGL Backdrop + Static Fallback */}
       <div className="absolute inset-0 z-0">
@@ -137,19 +137,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
       {/* Centered Editorial Hero Composition */}
       <div className="relative z-10 w-full mx-auto max-w-[1120px] px-4 sm:px-8 text-center">
-        <h1 className="hero-reveal mx-auto font-display font-semibold text-white tracking-[-0.032em] leading-[1.06] text-[36px] sm:text-[54px] lg:text-[64px] max-w-[18ch] drop-shadow-[0_2px_18px_rgba(20,72,168,0.2)]">
-          Turn bold ideas into{' '}
+        <h1 className="hero-reveal mx-auto font-display font-semibold text-white tracking-[-0.032em] leading-[1.06] text-[38px] sm:text-[56px] lg:text-[66px] max-w-[16ch] drop-shadow-[0_2px_18px_rgba(20,72,168,0.2)]">
+          Dream it. Prompt it.{' '}
           <span className="font-serif italic font-normal text-[#FFF6F0] underline decoration-vermilion/90 decoration-2 underline-offset-8">
-            living software.
+            Build it.
           </span>
         </h1>
 
         <p className="hero-reveal mx-auto mt-5 text-[15.5px] sm:text-[18px] leading-[1.6] text-white/95 max-w-[54ch] drop-shadow-[0_1px_12px_rgba(20,72,168,0.18)]">
-          Describe your application in plain language. ElvorynAi generates real
-          source files with visual token controls and an interactive live preview.
+          Describe your idea. ElvorynAi turns your vision into a working application that you can explore, customize, and refine in your development workspace.
         </p>
 
-        {/* Centered Signature Prompt Studio */}
+        {/* Centered Prompt Composer */}
         <div id="prompt-composer" className="hero-reveal w-full mt-8 sm:mt-10">
           <PromptComposer
             value={prompt}

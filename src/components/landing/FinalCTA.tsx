@@ -25,21 +25,21 @@ export const FinalCTA: React.FC<FinalCTAProps> = ({ onStartBuilding }) => {
             <div className="inline-flex items-center gap-2 rounded-full bg-alabaster border border-ink/[0.09] px-3.5 py-1.5 mb-6">
               <Sparkles className="w-3.5 h-3.5 text-vermilion" />
               <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink font-medium">
-                Ready to Build
+                Start Your Next Project
               </span>
             </div>
 
             <h2 className="font-display font-semibold text-ink tracking-[-0.035em] leading-[1.04] text-[36px] sm:text-[52px] lg:text-[60px]">
-              Your next application is{' '}
+              Got an idea?{' '}
               <span className="font-serif italic font-normal text-editorial-gradient">
-                one idea
-              </span>{' '}
-              away.
+                Let&apos;s make it real.
+              </span>
             </h2>
 
             <p className="mt-5 text-[16.5px] sm:text-[18px] leading-[1.6] text-graphite max-w-[52ch]">
-              Bring your idea. Let ElvorynAi generate the code, wire the live
-              preview, and help you refine every detail in your workspace.
+              Write a short prompt to scaffold your starter files, refine them
+              with visual controls or code, and test every screen live inside
+              your workspace.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">

@@ -5,38 +5,38 @@ import { clsx } from 'clsx';
 const VALUE_PILLARS = [
   {
     icon: Sparkles,
-    title: 'Move from brief to working interface faster',
-    body: 'Skip manual scaffolding and blank-page setup. Generate a structured multi-file starting point from a plain-language description.',
+    title: 'Skip the blank-folder routine',
+    body: 'Start from a structured, category-matched starter app—complete with navigation tabs, search filtering, and clean styles—instead of hand-wiring every boilerplate file.',
   },
   {
     icon: RefreshCw,
-    title: 'Iterate in conversation or directly in code',
-    body: 'Request refinements in natural language, tweak visual design tokens, or edit HTML, CSS, and JavaScript directly without switching tools.',
+    title: 'Edit by prompt, tokens, or raw source',
+    body: 'Send quick refinement commands for colors, corner radius, headings, or extra panels, or open index.html, styles.css, and app.js directly whenever you want full control.',
   },
   {
     icon: Sliders,
-    title: 'Keep visual control alongside source code',
-    body: 'Visual token controls update the underlying CSS variables and markup cleanly so design polish and code stay in sync.',
+    title: 'Keep visual tweaks tied to real files',
+    body: 'Visual controls update your CSS custom properties, headings, and config JSON cleanly, keeping design adjustments and source code in sync.',
   },
   {
     icon: Layers,
-    title: 'Experiment freely across multiple projects',
-    body: 'Every generated application lives in your persistent project workspace so you can explore ideas, revisit drafts, and keep refining.',
+    title: 'Keep drafts organized in one workspace',
+    body: 'Every project saves to your account dashboard so you can spin up new concepts, revisit earlier drafts, and test responsive layouts in one place.',
   },
 ];
 
 const WORKFLOW_COMPARE = {
   traditional: [
-    'Initialize folder layout, styles, and build boilerplate manually',
-    'Wire basic navigation, state, and filtering before seeing a UI',
-    'Switch back and forth between editor, browser, and styling sheets',
-    'Spend hours rebuilding prototypes when requirements shift',
+    'Create HTML, CSS, and JavaScript files and wire layout structure manually',
+    'Write tab switching, filtering, and basic item state before seeing a first UI',
+    'Jump between a code editor, browser tab, and DevTools to test responsive views',
+    'Repeat initial file setup from scratch for every new prototype concept',
   ],
   elvoryn: [
-    'Describe your application in natural language from one prompt',
-    'Generate working HTML, CSS, JS, and visual config immediately',
-    'Refine via AI prompts, visual token controls, or direct code editing',
-    'Inspect live desktop, tablet, and mobile previews side by side',
+    'Describe your concept in one brief to scaffold a category-matched starter app',
+    'Open four editable files with working tabs, filtering, and click states included',
+    'Adjust styling via guided prompts, visual token controls, or the built-in code editor',
+    'Inspect desktop, tablet, and mobile frames right beside your source files',
   ],
 };
 
@@ -54,27 +54,29 @@ export const WhyElvorynAi: React.FC = () => {
               Why ElvorynAi
             </span>
             <h2 className="mt-3 font-display font-semibold text-ink tracking-[-0.03em] leading-[1.07] text-[32px] sm:text-[44px]">
-              Built for makers who want{' '}
+              Less setup.{' '}
               <span className="font-serif italic font-normal text-cobalt">
-                velocity without losing craft.
+                More making.
               </span>
             </h2>
             <p className="mt-4 text-[15.5px] leading-[1.68] text-graphite">
-              Modern software ideas shouldn&apos;t stall in boilerplate setup.
-              ElvorynAi keeps generation, visual adjustment, source code, and
-              live preview in one cohesive studio.
+              Early ideas lose momentum in repetitive setup. ElvorynAi puts
+              starter scaffolding, visual token editing, direct source access,
+              and responsive previewing inside one workspace.
             </p>
 
             {/* Qualitative Workflow Comparison */}
             <div className="mt-8 rounded-[24px] bg-porcelain border border-ink/[0.09] p-5 shadow-paper">
-              <div className="flex items-center justify-between gap-2 mb-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-graphite">
                   <Terminal className="w-3.5 h-3.5 text-cobalt" />
                   Workflow Comparison
                 </span>
-                <div className="inline-flex rounded-full bg-limestone p-1">
+                <div className="inline-flex rounded-full bg-limestone p-1" role="tablist" aria-label="Workflow mode comparison">
                   <button
                     type="button"
+                    role="tab"
+                    aria-selected={mode === 'elvoryn'}
                     onClick={() => setMode('elvoryn')}
                     className={clsx(
                       'px-3 py-1 rounded-full text-[12px] font-medium transition-colors',
@@ -87,6 +89,8 @@ export const WhyElvorynAi: React.FC = () => {
                   </button>
                   <button
                     type="button"
+                    role="tab"
+                    aria-selected={mode === 'traditional'}
                     onClick={() => setMode('traditional')}
                     className={clsx(
                       'px-3 py-1 rounded-full text-[12px] font-medium transition-colors',

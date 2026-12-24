@@ -18,9 +18,9 @@ const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     name: 'PulseMetrics',
     category: 'Analytics Dashboard',
     description:
-      'Operational cohort telemetry, latency watchlists, and interactive report views.',
+      'Sample layout for workspace counts, retention cards, latency watchlists, and filterable report rows.',
     prompt:
-      'Build a modern SaaS analytics dashboard called PulseMetrics with active workspace counts, net retention metrics, latency watchlist, and cohort filters.',
+      'Build a SaaS analytics dashboard called PulseMetrics with active workspace counts, retention metrics, latency watchlists, and report filtering.',
     span: 'lg:col-span-7',
     accent: '#2353E8',
   },
@@ -29,9 +29,9 @@ const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     name: 'Veloce Studio',
     category: 'Ecommerce Storefront',
     description:
-      'Editorial catalog for tactile industrial objects with live search and bag updates.',
+      'Sample storefront concept for minimalist objects with collection tabs, search filtering, and quick item additions.',
     prompt:
-      'Create an editorial ecommerce storefront called Veloce Studio with curated desk objects, live category tabs, search filtering, and quick add.',
+      'Create an editorial ecommerce storefront called Veloce Studio with curated desk objects, collection tabs, search filtering, and quick add.',
     span: 'lg:col-span-5',
     accent: '#E8522E',
   },
@@ -40,7 +40,7 @@ const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     name: 'Cadence',
     category: 'Project Management',
     description:
-      'Sprint tracking workspace with milestone indicators and instant task completion.',
+      'Sample sprint tracker featuring progress cards, priority labels, click-to-complete tasks, and inline task creation.',
     prompt:
       'Build a project management application called Cadence with sprint progress metrics, priority task rows, click-to-complete status, and quick task creation.',
     span: 'lg:col-span-5',
@@ -49,22 +49,22 @@ const SHOWCASE_PROJECTS: ShowcaseProject[] = [
   {
     id: 'meridian',
     name: 'Meridian CRM',
-    category: 'AI-Assisted CRM',
+    category: 'Sales Pipeline CRM',
     description:
-      'Weighted revenue pipeline, account engagement signals, and deal stage filtering.',
+      'Sample CRM workspace covering weighted pipeline cards, deal stages, account notes, and instant search filtering.',
     prompt:
-      'Create an AI-powered CRM called Meridian CRM with weighted pipeline value, win rate KPIs, active deal rows, and instant stage search.',
+      'Create a CRM application called Meridian CRM with weighted pipeline value, win rate KPIs, active deal rows, and instant stage search.',
     span: 'lg:col-span-7',
     accent: '#2353E8',
   },
   {
     id: 'auradesk',
     name: 'AuraDesk',
-    category: 'AI Assistant',
+    category: 'Assistant Workspace',
     description:
-      'Structured prompt studio for organizing research modules and recent summaries.',
+      'Sample workspace concept for organizing prompt modules, saved research items, and quick search filters.',
     prompt:
-      'Create an AI assistant workspace called AuraDesk with active prompt modules, output stream rows, search filtering, and live item creation.',
+      'Create an AI assistant workspace called AuraDesk with prompt module tabs, saved summary rows, search filtering, and quick item creation.',
     span: 'lg:col-span-6',
     accent: '#D98A1A',
   },
@@ -73,9 +73,9 @@ const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     name: 'Atelier Mono',
     category: 'Creative Portfolio',
     description:
-      'Minimal typographic archive showcasing selected digital and spatial design works.',
+      'Sample typographic archive showcasing selected case studies, discipline tabs, and studio availability.',
     prompt:
-      'Build a responsive portfolio website called Atelier Mono with editorial typography, selected case studies, discipline navigation, and studio availability.',
+      'Build a responsive portfolio website called Atelier Mono with selected case studies, discipline navigation, and studio availability.',
     span: 'lg:col-span-6',
     accent: '#12131A',
   },
@@ -88,10 +88,10 @@ const ProjectThumbnail: React.FC<{ id: string }> = ({ id }) => {
         <div className="h-52 rounded-2xl bg-[#F4F6FC] border border-ink/[0.08] p-4 flex flex-col justify-between overflow-hidden">
           <div className="flex items-center justify-between">
             <span className="font-mono text-[11px] font-semibold text-cobalt">
-              PULSEMETRICS / LIVE
+              PULSEMETRICS · SAMPLE
             </span>
             <span className="px-2 py-0.5 rounded-full bg-cobalt/10 text-cobalt font-mono text-[10px]">
-              +21.6% MoM
+              Illustrative
             </span>
           </div>
           <div className="grid grid-cols-3 gap-2.5 my-2">
@@ -126,7 +126,7 @@ const ProjectThumbnail: React.FC<{ id: string }> = ({ id }) => {
           <div className="flex items-center justify-between">
             <span className="font-serif italic text-[18px] text-ink">Veloce Objects</span>
             <span className="px-2.5 py-0.5 rounded-full bg-vermilion text-porcelain font-mono text-[10px]">
-              Bag (2)
+              Sample Bag
             </span>
           </div>
           <div className="grid grid-cols-2 gap-2.5 flex-1 mt-3">
@@ -152,7 +152,7 @@ const ProjectThumbnail: React.FC<{ id: string }> = ({ id }) => {
         <div className="h-52 rounded-2xl bg-[#F1F6F4] border border-ink/[0.08] p-4 flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="font-mono text-[11px] font-semibold text-jade">
-              SPRINT 14 · 72%
+              SPRINT 14 · SAMPLE
             </span>
             <span className="font-mono text-[10px] text-graphite">18 / 25 tasks</span>
           </div>
@@ -181,10 +181,10 @@ const ProjectThumbnail: React.FC<{ id: string }> = ({ id }) => {
         <div className="h-52 rounded-2xl bg-[#F4F6FB] border border-ink/[0.08] p-4 flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="font-display font-semibold text-[13.5px] text-ink">
-              Weighted Pipeline · $412.5K
+              Sample Pipeline · $412.5K
             </span>
             <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-cobalt/10 text-cobalt">
-              28 Deals
+              Illustrative
             </span>
           </div>
           <div className="grid grid-cols-3 gap-2.5 flex-1 mt-3">
@@ -216,19 +216,19 @@ const ProjectThumbnail: React.FC<{ id: string }> = ({ id }) => {
         <div className="h-44 rounded-2xl bg-[#FBF7EE] border border-ink/[0.08] p-4 flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="font-mono text-[11px] font-semibold text-[#A16207]">
-              AURADESK ASSISTANT
+              AURADESK · SAMPLE
             </span>
-            <span className="w-2 h-2 rounded-full bg-jade" />
+            <span className="font-mono text-[10px] text-graphite">Illustrative</span>
           </div>
           <div className="rounded-xl bg-porcelain border border-ink/[0.07] p-3 text-[12px] text-ink">
-            Synthesize customer onboarding notes into 3 actionable product priorities.
+            Organize onboarding notes into three prioritized product workstreams.
           </div>
           <div className="flex gap-2">
             <span className="px-2.5 py-1 rounded-full bg-porcelain border border-ink/[0.08] font-mono text-[10px] text-ink">
-              Structured Output
+              Module Feed
             </span>
             <span className="px-2.5 py-1 rounded-full bg-[#D98A1A]/15 font-mono text-[10px] text-[#92580A]">
-              Live Modules
+              Quick Search
             </span>
           </div>
         </div>
@@ -238,7 +238,7 @@ const ProjectThumbnail: React.FC<{ id: string }> = ({ id }) => {
         <div className="h-44 rounded-2xl bg-[#F4F2EC] border border-ink/[0.08] p-4 flex flex-col justify-between">
           <div className="flex items-baseline justify-between">
             <span className="font-serif italic text-[22px] text-ink">Atelier Mono</span>
-            <span className="font-mono text-[10px] text-graphite">Q1 OPEN</span>
+            <span className="font-mono text-[10px] text-graphite">SAMPLE INDEX</span>
           </div>
           <div className="grid grid-cols-3 gap-2">
             {['01 Monolith', '02 Vespera', '03 Kanso'].map((item) => (
@@ -270,18 +270,19 @@ export const ShowcaseGallery: React.FC<ShowcaseGalleryProps> = ({ onUsePrompt })
           <div>
             <span className="inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.16em] text-cobalt font-medium">
               <span className="w-6 h-px bg-cobalt" />
-              Example Applications
+              EXAMPLE CONCEPTS · SAMPLE PROMPTS
             </span>
             <h2 className="mt-3 font-display font-semibold text-ink tracking-[-0.03em] leading-[1.07] text-[32px] sm:text-[46px]">
-              Distinct interfaces built with{' '}
+              A few ideas.{' '}
               <span className="font-serif italic font-normal text-vermilion">
-                natural language.
+                Endless possibilities.
               </span>
             </h2>
           </div>
           <p className="text-[15.5px] text-graphite max-w-[44ch] leading-relaxed">
-            Every example below maps directly to ElvorynAi&apos;s project
-            generator. Select any showcase to load its prompt and customize it.
+            These illustrative concepts highlight sample directions you can kick
+            off with ElvorynAi. Pick any card to send its prompt to the hero
+            composer.
           </p>
         </div>
 
@@ -304,6 +305,9 @@ export const ShowcaseGallery: React.FC<ShowcaseGalleryProps> = ({ onUsePrompt })
                   >
                     {project.category}
                   </span>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-graphite bg-alabaster border border-ink/[0.07] px-2 py-0.5 rounded-full">
+                    Sample Concept
+                  </span>
                 </div>
                 <h3 className="mt-1.5 font-display font-semibold text-[21px] text-ink">
                   {project.name}
@@ -315,7 +319,7 @@ export const ShowcaseGallery: React.FC<ShowcaseGalleryProps> = ({ onUsePrompt })
 
               <div className="mt-5 pt-4 border-t border-ink/[0.07] flex items-center justify-between">
                 <span className="font-mono text-[11px] text-graphite">
-                  HTML · CSS · JS
+                  Illustrative Preview
                 </span>
                 <button
                   type="button"
