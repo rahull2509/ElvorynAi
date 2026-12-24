@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-alabaster: #f7f5f0;
+  --bg-porcelain: #ffffff;
+  --bg-limestone: #efece4;
+  --ink-primary: #12131a;
+  --ink-secondary: #525666;
+  --accent-vermilion: #e8522e;
+  --accent-cobalt: #2353e8;
+  --accent-jade: #0f8a64;
+  --border-hairline: rgba(18, 19, 26, 0.09);
+}
+
+html {
+  scroll-behavior: auto;
+  background-color: var(--bg-alabaster);
+  color: var(--ink-primary);
+  overflow-x: clip;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-alabaster);
+  color: var(--ink-primary);
+  overflow-x: clip;
+}
+
+/* Architectural hairline drafting grid */
+.architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(18, 19, 26, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 19, 26, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.architectural-grid-fine {
+  background-image:
+    linear-gradient(to right, rgba(18, 19, 26, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 19, 26, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Sunlit studio wash - atmospheric daylight without heavy blobs */
+.sunlit-wash {
+  background:
+    radial-gradient(65% 55% at 78% 18%, rgba(35, 83, 232, 0.08) 0%, rgba(35, 83, 232, 0) 70%),
+    radial-gradient(50% 45% at 18% 12%, rgba(232, 82, 46, 0.075) 0%, rgba(232, 82, 46, 0) 72%),
+    radial-gradient(60% 45% at 50% 85%, rgba(217, 138, 26, 0.05) 0%, rgba(217, 138, 26, 0) 75%);
+}
+
+/* Sculpted porcelain surface */
+.porcelain-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(18, 19, 26, 0.09);
+  box-shadow:
+    0 1px 2px rgba(18, 19, 26, 0.04),
+    0 14px 36px -14px rgba(18, 19, 26, 0.08);
+}
+
+.porcelain-glass {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(18, 19, 26, 0.09);
+}
+
+/* Editorial ink accent */
+.text-editorial-gradient {
+  background: linear-gradient(120deg, #e8522e 0%, #c93f2b 42%, #2353e8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Pulse highlight when an example prompt populates the composer */
+@keyframes composerPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(35, 83, 232, 0.32), 0 20px 50px -16px rgba(35, 83, 232, 0.14);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(35, 83, 232, 0), 0 20px 50px -16px rgba(35, 83, 232, 0.14);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(35, 83, 232, 0), 0 20px 50px -16px rgba(35, 83, 232, 0.12);
+  }
+}
+
+.composer-highlight {
+  animation: composerPulse 0.95s ease-out;
+}
+
+/* Subtle float animation for CSS 3D fallback & spatial overlays */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6.5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatSlow 7.5s ease-in-out 1.4s infinite;
+}
+
+/* Focus visible accessibility */
+:focus-visible {
+  outline: 2px solid #2353e8;
+  outline-offset: 2px;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
