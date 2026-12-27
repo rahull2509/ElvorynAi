@@ -104,26 +104,28 @@ export const WhyElvorynAi: React.FC = () => {
                 </div>
               </div>
 
-              <ul className="space-y-2.5" role="tabpanel">
-                {WORKFLOW_COMPARE[mode].map((item, idx) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-2.5 text-[13.5px] leading-relaxed text-ink/90"
-                  >
-                    <span
-                      className={clsx(
-                        'mt-0.5 w-5 h-5 rounded-full flex items-center justify-center shrink-0 font-mono text-[10px] font-semibold',
-                        mode === 'elvoryn'
-                          ? 'bg-jade/15 text-jade'
-                          : 'bg-limestone text-graphite'
-                      )}
+              <div role="tabpanel">
+                <ul className="space-y-2.5">
+                  {WORKFLOW_COMPARE[mode].map((item, idx) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-[13.5px] leading-relaxed text-ink/90"
                     >
-                      {mode === 'elvoryn' ? <Check className="w-3 h-3" /> : idx + 1}
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+                      <span
+                        className={clsx(
+                          'mt-0.5 w-5 h-5 rounded-full flex items-center justify-center shrink-0 font-mono text-[10px] font-semibold',
+                          mode === 'elvoryn'
+                            ? 'bg-jade/15 text-jade'
+                            : 'bg-limestone text-graphite'
+                        )}
+                      >
+                        {mode === 'elvoryn' ? <Check className="w-3 h-3" /> : idx + 1}
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
 

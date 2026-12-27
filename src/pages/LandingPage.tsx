@@ -1,18 +1,32 @@
-import React, { Suspense, lazy, useCallback, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { LandingNavbar } from '../components/landing/LandingNavbar';
 import { HeroSection } from '../components/landing/HeroSection';
-import { ProductShowcase } from '../components/landing/ProductShowcase';
-import { ExploreCategories } from '../components/landing/ExploreCategories';
-import { HowItWorks } from '../components/landing/HowItWorks';
-import { ShowcaseGallery } from '../components/landing/ShowcaseGallery';
-import { WhyElvorynAi } from '../components/landing/WhyElvorynAi';
-import { FinalCTA } from '../components/landing/FinalCTA';
-import { LandingFooter } from '../components/landing/LandingFooter';
 import { useAuth } from '../context/AuthContext';
 import { useSmoothScroll, scrollToSection } from '../hooks/useSmoothScroll';
 import { api } from '../lib/api';
 
+const ProductShowcase = lazy(() =>
+  import('../components/landing/ProductShowcase').then((m) => ({ default: m.ProductShowcase }))
+);
+const ExploreCategories = lazy(() =>
+  import('../components/landing/ExploreCategories').then((m) => ({ default: m.ExploreCategories }))
+);
+const HowItWorks = lazy(() =>
+  import('../components/landing/HowItWorks').then((m) => ({ default: m.HowItWorks }))
+);
+const ShowcaseGallery = lazy(() =>
+  import('../components/landing/ShowcaseGallery').then((m) => ({ default: m.ShowcaseGallery }))
+);
+const WhyElvorynAi = lazy(() =>
+  import('../components/landing/WhyElvorynAi').then((m) => ({ default: m.WhyElvorynAi }))
+);
+const FinalCTA = lazy(() =>
+  import('../components/landing/FinalCTA').then((m) => ({ default: m.FinalCTA }))
+);
+const LandingFooter = lazy(() =>
+  import('../components/landing/LandingFooter').then((m) => ({ default: m.LandingFooter }))
+);
 const AuthModal = lazy(() => import('../components/auth/AuthModal'));
 
 export const LandingPage: React.FC = () => {
@@ -30,6 +44,19 @@ export const LandingPage: React.FC = () => {
 
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState<'signin' | 'signup'>('signup');
+  const [belowFoldReady, setBelowFoldReady] = useState(false);
+
+  // Yield first paint to Hero LCP before mounting below-the-fold sections
+  useEffect(() => {
+    let cancelled = false;
+    const rafId = requestAnimationFrame(() => {
+      if (!cancelled) setBelowFoldReady(true);
+    });
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   const focusComposerWithHighlight = useCallback(() => {
     scrollToSection('top', 0);
@@ -139,23 +166,43 @@ export const LandingPage: React.FC = () => {
           textareaRef={textareaRef}
         />
 
-        <ProductShowcase />
+        {belowFoldReady && (
+          <div className="below-fold-defer">
+            <Suspense fallback={<div className="min-h-[680px]" aria-hidden="true" />}>
+              <ProductShowcase />
+            </Suspense>
 
-        <ExploreCategories onUsePrompt={handleUseExamplePrompt} />
+            <Suspense fallback={<div className="min-h-[620px]" aria-hidden="true" />}>
+              <ExploreCategories onUsePrompt={handleUseExamplePrompt} />
+            </Suspense>
 
-        <HowItWorks />
+            <Suspense fallback={<div className="min-h-[540px]" aria-hidden="true" />}>
+              <HowItWorks />
+            </Suspense>
 
-        <ShowcaseGallery onUsePrompt={handleUseExamplePrompt} />
+            <Suspense fallback={<div className="min-h-[680px]" aria-hidden="true" />}>
+              <ShowcaseGallery onUsePrompt={handleUseExamplePrompt} />
+            </Suspense>
 
-        <WhyElvorynAi />
+            <Suspense fallback={<div className="min-h-[580px]" aria-hidden="true" />}>
+              <WhyElvorynAi />
+            </Suspense>
 
-        <FinalCTA onStartBuilding={handleGetStarted} />
+            <Suspense fallback={<div className="min-h-[380px]" aria-hidden="true" />}>
+              <FinalCTA onStartBuilding={handleGetStarted} />
+            </Suspense>
+          </div>
+        )}
       </main>
 
-      <LandingFooter
-        onOpenAuth={handleOpenAuth}
-        onStartBuilding={handleGetStarted}
-      />
+      {belowFoldReady && (
+        <Suspense fallback={<div className="min-h-[420px]" aria-hidden="true" />}>
+          <LandingFooter
+            onOpenAuth={handleOpenAuth}
+            onStartBuilding={handleGetStarted}
+          />
+        </Suspense>
+      )}
 
       {authModalOpen && (
         <Suspense fallback={null}>

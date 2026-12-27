@@ -71,8 +71,29 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const reducedMotion = useReducedMotion();
   const [webglReady, setWebglReady] = useState(false);
 
+  // Defer WebGL shader setup slightly so initial Hero paint (FCP/LCP) happens without main-thread contention
   useEffect(() => {
-    setWebglReady(detectWebGL());
+    if (!detectWebGL()) return;
+    let cancelled = false;
+    const enable = () => {
+      if (!cancelled) setWebglReady(true);
+    };
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof w.requestIdleCallback === 'function') {
+      const id = w.requestIdleCallback(enable, { timeout: 350 });
+      return () => {
+        cancelled = true;
+        w.cancelIdleCallback?.(id);
+      };
+    }
+    const timer = window.setTimeout(enable, 180);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
   }, []);
 
   return (

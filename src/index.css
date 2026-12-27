@@ -228,6 +228,12 @@ body {
   outline-offset: 2px;
 }
 
+/* Defer offscreen style & layout work without shifting hero metrics */
+.below-fold-defer > section {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 720px;
+}
+
 /* Reduced motion compliance */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

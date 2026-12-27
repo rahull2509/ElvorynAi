@@ -30,11 +30,7 @@ const RouteLoadingFallback: React.FC = () => (
 const RootEntryRoute: React.FC = () => {
   const { authenticated, projectCount, loading } = useAuth();
 
-  if (loading) {
-    return <RouteLoadingFallback />;
-  }
-
-  if (authenticated && projectCount > 0) {
+  if (!loading && authenticated && projectCount > 0) {
     return <Navigate to="/workspace" replace />;
   }
 

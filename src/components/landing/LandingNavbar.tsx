@@ -1,12 +1,14 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, FolderKanban, Menu, X } from 'lucide-react';
 import { clsx } from 'clsx';
 import { ElvorynLogo } from '../brand/ElvorynLogo';
 import { MagneticButton } from '../ui/MagneticButton';
-import PillNav, { type PillNavItem } from '../ui/PillNav';
+import type { PillNavItem } from '../ui/PillNav';
 import { useAuth } from '../../context/AuthContext';
 import { scrollToSection } from '../../hooks/useSmoothScroll';
+
+const PillNav = lazy(() => import('../ui/PillNav'));
 
 interface LandingNavbarProps {
   onOpenAuth: (mode: 'signin' | 'signup') => void;
@@ -29,7 +31,18 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState<string>('product');
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isDesktopNav, setIsDesktopNav] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : false
+  );
   const manualScrollUntilRef = useRef<number>(0);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = () => setIsDesktopNav(mq.matches);
+    onChange();
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   const pillItems = useMemo<PillNavItem[]>(
     () => NAV_ITEMS.map((item) => ({ label: item.label, href: `#${item.id}` })),
@@ -121,51 +134,55 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
         </a>
 
         {/* Desktop React Bits PillNav with elastic spring glide + clip-path ink inversion */}
-        <div className="hidden lg:flex items-center">
-          <PillNav
-            items={pillItems}
-            activeHref={`#${activeId}`}
-            onItemClick={(item, _idx, event) => {
-              event.preventDefault();
-              if (item.href?.startsWith('#')) {
-                handleNavClick(item.href.slice(1));
+        {isDesktopNav && (
+          <div className="hidden lg:flex lg:flex-1 items-center justify-center px-4">
+            <Suspense fallback={<div className="h-10" aria-hidden="true" />}>
+              <PillNav
+              items={pillItems}
+              activeHref={`#${activeId}`}
+              onItemClick={(item, _idx, event) => {
+                event.preventDefault();
+                if (item.href?.startsWith('#')) {
+                  handleNavClick(item.href.slice(1));
+                }
+              }}
+              theme={scrolled ? 'light' : 'dark'}
+              size="sm"
+              surface="glass"
+              itemStyle="plain"
+              hoverEffect="glide"
+              indicator="pill"
+              bounce={0.35}
+              stretch={0.55}
+              intro={false}
+              collapse="never"
+              barColor={scrolled ? 'rgba(255, 255, 255, 0.92)' : 'rgba(255, 255, 255, 0.16)'}
+              textColor={scrolled ? 'rgba(18, 19, 26, 0.78)' : 'rgba(255, 255, 255, 0.94)'}
+              highlightColor={scrolled ? '#12131A' : '#FFFFFF'}
+              highlightTextColor={scrolled ? '#FFFFFF' : '#12131A'}
+              ariaLabel="Primary Navigation"
+              style={
+                {
+                  '--pn-h': '40px',
+                  '--pn-inner': '32px',
+                  '--pn-pad': '4px',
+                  '--pn-x': '15px',
+                  '--pn-font': '13.5px',
+                  '--pn-shadow': scrolled
+                    ? '0 2px 10px -4px rgba(18, 19, 26, 0.08)'
+                    : '0 8px 24px -10px rgba(14, 52, 130, 0.24)',
+                  '--pn-edge': scrolled
+                    ? 'rgba(18, 19, 26, 0.08)'
+                    : 'rgba(255, 255, 255, 0.28)',
+                  '--pn-rim': scrolled
+                    ? 'rgba(255, 255, 255, 0.9)'
+                    : 'rgba(255, 255, 255, 0.35)',
+                } as React.CSSProperties
               }
-            }}
-            theme={scrolled ? 'light' : 'dark'}
-            size="sm"
-            surface="glass"
-            itemStyle="plain"
-            hoverEffect="glide"
-            indicator="pill"
-            bounce={0.35}
-            stretch={0.55}
-            intro={false}
-            collapse="never"
-            barColor={scrolled ? 'rgba(255, 255, 255, 0.92)' : 'rgba(255, 255, 255, 0.16)'}
-            textColor={scrolled ? 'rgba(18, 19, 26, 0.78)' : 'rgba(255, 255, 255, 0.94)'}
-            highlightColor={scrolled ? '#12131A' : '#FFFFFF'}
-            highlightTextColor={scrolled ? '#FFFFFF' : '#12131A'}
-            ariaLabel="Primary Navigation"
-            style={
-              {
-                '--pn-h': '40px',
-                '--pn-inner': '32px',
-                '--pn-pad': '4px',
-                '--pn-x': '15px',
-                '--pn-font': '13.5px',
-                '--pn-shadow': scrolled
-                  ? '0 2px 10px -4px rgba(18, 19, 26, 0.08)'
-                  : '0 8px 24px -10px rgba(14, 52, 130, 0.24)',
-                '--pn-edge': scrolled
-                  ? 'rgba(18, 19, 26, 0.08)'
-                  : 'rgba(255, 255, 255, 0.28)',
-                '--pn-rim': scrolled
-                  ? 'rgba(255, 255, 255, 0.9)'
-                  : 'rgba(255, 255, 255, 0.35)',
-              } as React.CSSProperties
-            }
-          />
-        </div>
+            />
+            </Suspense>
+          </div>
+        )}
 
         {/* Right Actions */}
         <div className="hidden md:flex items-center gap-2.5">
