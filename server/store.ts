@@ -2,7 +2,7 @@ import crypto from 'crypto';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
-import type { DatabaseSchema, Project, PublicUser, SessionRecord, User } from './types';
+import type { DatabaseSchema, Project, PublicUser, SessionRecord, User } from './types.js';
 
 const DATA_DIR = process.env.VERCEL
   ? path.join(os.tmpdir(), 'elvorynai-data')

@@ -14,14 +14,14 @@ import {
   toPublicUser,
   verifyPassword,
   writeDb,
-} from './store';
+} from './store.js';
 import {
   applyVisualTokensToFiles,
   generateApplicationFiles,
   inferProjectMeta,
   refineProjectWithPrompt,
-} from './generator';
-import type { Project, ProjectFile, VisualTokens } from './types';
+} from './generator.js';
+import type { Project, ProjectFile, VisualTokens } from './types.js';
 
 export const app = express();
 const SESSION_COOKIE = 'elvoryn_session';

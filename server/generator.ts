@@ -1,4 +1,4 @@
-import type { Project, ProjectCategory, ProjectFile, VisualTokens } from './types';
+import type { Project, ProjectCategory, ProjectFile, VisualTokens } from './types.js';
 
 interface BlueprintSpec {
   category: ProjectCategory;
