@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Check, CheckCircle2, Layers, Sparkles } from 'lucide-react';
 import { clsx } from 'clsx';
 
@@ -125,7 +124,7 @@ const CategoryPreviewVisual: React.FC<{ category: CategorySpec }> = ({ category 
           <div className="rounded-xl bg-porcelain border border-ink/[0.08] p-3.5">
             <div className="flex items-center justify-between text-[11px] font-medium text-graphite mb-3">
               <span>Sample Activity Bars</span>
-              <span className="font-mono text-graphite/80">Illustrative</span>
+              <span className="font-mono text-graphite">Illustrative</span>
             </div>
             <div className="flex items-end gap-2 h-24">
               {[38, 52, 46, 68, 62, 84, 78, 94].map((h, i) => (
@@ -160,12 +159,12 @@ const CategoryPreviewVisual: React.FC<{ category: CategorySpec }> = ({ category 
                 <span className="px-2 py-0.5 rounded-full bg-porcelain/90 text-[10px] font-medium text-ink">
                   {p.tag}
                 </span>
-                <span className="w-6 h-6 rounded-full bg-vermilion text-porcelain text-[12px] flex items-center justify-center font-semibold">
+                <span className="w-6 h-6 rounded-full bg-[#C93D1B] text-porcelain text-[12px] flex items-center justify-center font-semibold">
                   +
                 </span>
               </div>
               <div className="text-[12.5px] font-semibold text-ink">{p.name}</div>
-              <div className="text-[12px] font-mono text-vermilion font-medium">{p.price}</div>
+              <div className="text-[12px] font-mono text-vermilion-text font-medium">{p.price}</div>
             </div>
           ))}
         </div>
@@ -189,7 +188,7 @@ const CategoryPreviewVisual: React.FC<{ category: CategorySpec }> = ({ category 
               className="flex items-center justify-between py-1.5 border-b border-ink/[0.06] last:border-none"
             >
               <div className="flex items-center gap-3">
-                <span className="font-mono text-[11px] text-vermilion">{work.num}</span>
+                <span className="font-mono text-[11px] text-vermilion-text">{work.num}</span>
                 <span className="text-[13px] font-medium text-ink">{work.title}</span>
               </div>
               <span className="font-mono text-[11px] text-graphite">{work.year}</span>
@@ -297,7 +296,7 @@ export const ExploreCategories: React.FC<ExploreCategoriesProps> = ({ onUsePromp
                   'px-4 py-2 rounded-full text-[13.5px] font-medium transition-all duration-200 border',
                   active
                     ? 'bg-ink text-porcelain border-ink shadow-sm'
-                    : 'bg-porcelain/90 text-ink/80 border-ink/[0.09] hover:border-ink/25 hover:text-ink'
+                    : 'bg-porcelain text-ink border-ink/[0.12] hover:border-ink/30'
                 )}
               >
                 {cat.label}
@@ -307,15 +306,11 @@ export const ExploreCategories: React.FC<ExploreCategoriesProps> = ({ onUsePromp
         </div>
 
         {/* Asymmetric Editorial Category Stage */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={current.id}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.28, ease: 'easeOut' }}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 rounded-[28px] bg-porcelain border border-ink/[0.09] p-6 sm:p-8 lg:p-10 shadow-paper"
-          >
+        <div
+          key={current.id}
+          role="tabpanel"
+          className="animate-tab-enter grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 rounded-[28px] bg-porcelain border border-ink/[0.09] p-6 sm:p-8 lg:p-10 shadow-paper"
+        >
             {/* Left Description & Prompt Trigger */}
             <div className="lg:col-span-6 flex flex-col justify-between gap-6">
               <div>
@@ -347,7 +342,7 @@ export const ExploreCategories: React.FC<ExploreCategoriesProps> = ({ onUsePromp
               {/* Example Prompt Card */}
               <div className="rounded-2xl bg-silk border border-ink/[0.09] p-4 sm:p-5">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-vermilion font-semibold">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-vermilion-text font-semibold">
                     <Sparkles className="w-3 h-3" />
                     Sample Prompt
                   </span>
@@ -392,8 +387,7 @@ export const ExploreCategories: React.FC<ExploreCategoriesProps> = ({ onUsePromp
                 <span>Generates HTML / CSS / JS</span>
               </div>
             </div>
-          </motion.div>
-        </AnimatePresence>
+        </div>
       </div>
     </section>
   );

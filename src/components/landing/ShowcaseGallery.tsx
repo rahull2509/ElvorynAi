@@ -33,7 +33,7 @@ const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     prompt:
       'Create an editorial ecommerce storefront called Veloce Studio with curated desk objects, collection tabs, search filtering, and quick add.',
     span: 'lg:col-span-5',
-    accent: '#E8522E',
+    accent: '#B93515',
   },
   {
     id: 'cadence',
@@ -44,7 +44,7 @@ const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     prompt:
       'Build a project management application called Cadence with sprint progress metrics, priority task rows, click-to-complete status, and quick task creation.',
     span: 'lg:col-span-5',
-    accent: '#0F8A64',
+    accent: '#0A6E4F',
   },
   {
     id: 'meridian',
@@ -66,7 +66,7 @@ const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     prompt:
       'Create an AI assistant workspace called AuraDesk with prompt module tabs, saved summary rows, search filtering, and quick item creation.',
     span: 'lg:col-span-6',
-    accent: '#D98A1A',
+    accent: '#8C5303',
   },
   {
     id: 'atelier-mono',
@@ -125,7 +125,7 @@ const ProjectThumbnail: React.FC<{ id: string }> = ({ id }) => {
         <div className="h-52 rounded-2xl bg-[#F7F1E9] border border-ink/[0.08] p-4 flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="font-serif italic text-[18px] text-ink">Veloce Objects</span>
-            <span className="px-2.5 py-0.5 rounded-full bg-vermilion text-porcelain font-mono text-[10px]">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#C93D1B] text-porcelain font-mono text-[10px]">
               Sample Bag
             </span>
           </div>
@@ -134,14 +134,14 @@ const ProjectThumbnail: React.FC<{ id: string }> = ({ id }) => {
               <div className="h-14 rounded-lg bg-[#EFE4D6]" />
               <div className="flex items-center justify-between text-[11px] font-medium text-ink mt-2">
                 <span>Desk Lamp</span>
-                <span className="font-mono text-vermilion">$240</span>
+                <span className="font-mono text-vermilion-text">$240</span>
               </div>
             </div>
             <div className="rounded-xl bg-porcelain p-3 flex flex-col justify-between border border-ink/[0.06]">
               <div className="h-14 rounded-lg bg-[#E4E7EC]" />
               <div className="flex items-center justify-between text-[11px] font-medium text-ink mt-2">
                 <span>Carafe Set</span>
-                <span className="font-mono text-vermilion">$98</span>
+                <span className="font-mono text-vermilion-text">$98</span>
               </div>
             </div>
           </div>
@@ -215,7 +215,7 @@ const ProjectThumbnail: React.FC<{ id: string }> = ({ id }) => {
       return (
         <div className="h-44 rounded-2xl bg-[#FBF7EE] border border-ink/[0.08] p-4 flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[11px] font-semibold text-[#A16207]">
+            <span className="font-mono text-[11px] font-semibold text-[#7A4B04]">
               AURADESK · SAMPLE
             </span>
             <span className="font-mono text-[10px] text-graphite">Illustrative</span>
@@ -227,7 +227,7 @@ const ProjectThumbnail: React.FC<{ id: string }> = ({ id }) => {
             <span className="px-2.5 py-1 rounded-full bg-porcelain border border-ink/[0.08] font-mono text-[10px] text-ink">
               Module Feed
             </span>
-            <span className="px-2.5 py-1 rounded-full bg-[#D98A1A]/15 font-mono text-[10px] text-[#92580A]">
+            <span className="px-2.5 py-1 rounded-full bg-[#D98A1A]/15 font-mono text-[10px] text-[#7A4B04]">
               Quick Search
             </span>
           </div>
@@ -324,7 +324,7 @@ export const ShowcaseGallery: React.FC<ShowcaseGalleryProps> = ({ onUsePrompt })
                 <button
                   type="button"
                   onClick={() => onUsePrompt(project.prompt)}
-                  className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-ink group-hover:text-vermilion transition-colors"
+                  className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-ink group-hover:text-vermilion-text transition-colors"
                 >
                   <span>Use Similar Prompt</span>
                   <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

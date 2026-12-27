@@ -63,7 +63,7 @@ export const ElvorynLogo: React.FC<ElvorynLogoProps> = ({
           )}
         >
           Elvoryn
-          <span className={isLight ? 'text-white/85' : 'text-vermilion'}>Ai</span>
+          <span className={isLight ? 'text-white' : 'text-vermilion-text'}>Ai</span>
         </span>
         {showTagline && (
           <span

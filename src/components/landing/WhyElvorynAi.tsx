@@ -49,7 +49,7 @@ export const WhyElvorynAi: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Editorial Manifesto + Interactive Workflow Toggle */}
           <div className="lg:col-span-5">
-            <span className="inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.16em] text-vermilion font-medium">
+            <span className="inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.16em] text-vermilion-text font-medium">
               <span className="w-6 h-px bg-vermilion" />
               Why ElvorynAi
             </span>
@@ -104,7 +104,7 @@ export const WhyElvorynAi: React.FC = () => {
                 </div>
               </div>
 
-              <ul className="space-y-2.5">
+              <ul className="space-y-2.5" role="tabpanel">
                 {WORKFLOW_COMPARE[mode].map((item, idx) => (
                   <li
                     key={item}
@@ -137,11 +137,11 @@ export const WhyElvorynAi: React.FC = () => {
                   className="py-7 sm:py-8 flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6"
                 >
                   <div className="flex items-center gap-3 shrink-0">
-                    <span className="font-mono text-[12px] text-graphite/70">
+                    <span className="font-mono text-[12px] text-graphite">
                       0{idx + 1}
                     </span>
                     <span className="w-10 h-10 rounded-2xl bg-alabaster border border-ink/[0.08] flex items-center justify-center text-ink">
-                      <Icon className="w-4 h-4 text-vermilion" />
+                      <Icon className="w-4 h-4 text-vermilion-text" />
                     </span>
                   </div>
                   <div>

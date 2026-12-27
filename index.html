@@ -9,19 +9,70 @@
       name="description"
       content="ElvorynAi scaffolds editable HTML, CSS, and JavaScript web application starters from short prompts, with visual token controls and a live workspace preview."
     />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://elvorynai.vercel.app/" />
     <meta property="og:title" content="ElvorynAi — Dream it. Prompt it. Build it." />
     <meta
       property="og:description"
       content="Turn a short prompt into editable starter files, refine them visually or in code, and test live previews in one workspace."
     />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#F7F5F0" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
+    <meta property="og:url" content="https://elvorynai.vercel.app/" />
+    <meta property="og:site_name" content="ElvorynAi" />
+    <meta property="og:image" content="https://elvorynai.vercel.app/og-image.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ElvorynAi — Dream it. Prompt it. Build it." />
+    <meta
+      name="twitter:description"
+      content="Scaffold editable HTML, CSS, and JavaScript starter projects from natural-language prompts with visual token controls and a live workspace preview."
     />
+    <meta name="twitter:image" content="https://elvorynai.vercel.app/og-image.svg" />
+    <meta name="theme-color" content="#F7F5F0" />
+
+    <!-- Preload critical above-the-fold self-hosted WOFF2 fonts -->
+    <link
+      rel="preload"
+      href="/fonts/bricolage-grotesque.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/plus-jakarta-sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/instrument-serif-italic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "ElvorynAi",
+            "url": "https://elvorynai.vercel.app/",
+            "description": "Web application studio for turning short prompts into editable HTML, CSS, and JavaScript starter projects with visual controls and a live workspace preview."
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "ElvorynAi",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Web",
+            "url": "https://elvorynai.vercel.app/",
+            "description": "Interactive development workspace for generating category-matched web application blueprints, refining code and visual tokens, and testing live previews."
+          }
+        ]
+      }
+    </script>
   </head>
   <body class="bg-alabaster text-ink antialiased selection:bg-vermilion/15 selection:text-ink">
     <div id="root"></div>

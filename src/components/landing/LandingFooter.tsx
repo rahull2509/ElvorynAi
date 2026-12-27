@@ -20,17 +20,6 @@ const LIFT_SPECS = {
   i: { y: -64, rotation: 3.2, x: 4, at: 0.16 },
 } as const;
 
-/* Luminous curved dot matrix rising from bottom-left */
-const CONSTELLATION_DOTS = Array.from({ length: 120 }, (_, idx) => {
-  const col = idx % 15;
-  const row = Math.floor(idx / 15);
-  const cx = 14 + col * 28 + Math.sin(row * 0.65) * 7;
-  const cy = 24 + row * 22 - col * 1.8;
-  const r = Math.max(0.85, 2.35 - col * 0.09 - row * 0.08);
-  const opacity = Math.max(0.18, 0.85 - col * 0.045 - row * 0.045);
-  return { cx, cy, r, opacity };
-});
-
 export const LandingFooter: React.FC<LandingFooterProps> = ({
   onOpenAuth,
   onStartBuilding,
@@ -61,7 +50,7 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({
         { transformOrigin: '50% 100%' }
       );
 
-      const isCompact = window.innerWidth < 640;
+      const isCompact = window.matchMedia('(max-width: 639px)').matches;
       const scaleFactor = isCompact ? 0.38 : 1;
 
       if (reducedMotion) {
@@ -167,23 +156,31 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({
           'radial-gradient(75% 110% at 88% 72%, rgba(122, 186, 255, 0.72) 0%, rgba(168, 212, 255, 0.46) 44%, rgba(235, 244, 255, 0.15) 75%, transparent 100%), radial-gradient(60% 80% at 22% 85%, rgba(212, 232, 255, 0.65) 0%, rgba(247, 245, 240, 0) 75%), linear-gradient(180deg, #FBF9F5 0%, #EEF4FD 42%, #DCEBFE 100%)',
       }}
     >
-      {/* Luminous dot matrix accent in bottom-left */}
+      {/* Lightweight SVG pattern dot matrix (replaces 120 DOM circle elements with 3 nodes) */}
       <svg
         viewBox="0 0 430 190"
         fill="none"
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 bottom-8 w-[340px] sm:w-[480px] opacity-90"
+        className="pointer-events-none absolute left-0 bottom-8 w-[340px] sm:w-[480px] opacity-85"
       >
-        {CONSTELLATION_DOTS.map((dot, idx) => (
-          <circle
-            key={idx}
-            cx={dot.cx}
-            cy={dot.cy}
-            r={dot.r}
-            fill="#FFFFFF"
-            fillOpacity={dot.opacity}
-          />
-        ))}
+        <defs>
+          <pattern id="footer-dot-matrix" width="28" height="22" patternUnits="userSpaceOnUse">
+            <circle cx="14" cy="11" r="1.8" fill="#FFFFFF" fillOpacity="0.65" />
+          </pattern>
+          <radialGradient id="footer-dot-fade" cx="25%" cy="75%" r="75%">
+            <stop offset="0%" stopColor="white" stopOpacity="1" />
+            <stop offset="100%" stopColor="white" stopOpacity="0" />
+          </radialGradient>
+          <mask id="footer-dot-mask">
+            <rect width="430" height="190" fill="url(#footer-dot-fade)" />
+          </mask>
+        </defs>
+        <rect
+          width="430"
+          height="190"
+          fill="url(#footer-dot-matrix)"
+          mask="url(#footer-dot-mask)"
+        />
       </svg>
 
       {/* Upper Editorial Navigation Columns */}
@@ -274,10 +271,10 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({
       {/* Monumental Antigravity-Style Wide Floating Wordmark */}
       <div
         ref={wordmarkWrapRef}
+        aria-hidden="true"
         className="relative z-10 mx-auto max-w-[1380px] px-4 sm:px-8 pt-16 sm:pt-24 pb-8 sm:pb-12 select-none"
       >
         <div
-          aria-label="ElvorynAi"
           className="flex items-baseline justify-center font-wordmark font-medium tracking-[-0.02em] leading-[0.88] text-[#121317] text-[clamp(3.6rem,16vw,14.5rem)]"
         >
           <span>Elvory</span>
@@ -307,10 +304,10 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({
 
       {/* Bottom Legal / Navigation Bar */}
       <div className="relative z-10 border-t border-ink/[0.08]">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-8 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13px] text-ink/75">
+        <div className="mx-auto max-w-[1320px] px-4 sm:px-8 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13px] text-ink">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <span className="font-display font-semibold text-[15px] text-ink">
-              Elvoryn<span className="text-vermilion">Ai</span>
+              Elvoryn<span className="text-vermilion-text">Ai</span>
             </span>
             <button
               type="button"

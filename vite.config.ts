@@ -22,7 +22,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          'motion-vendor': ['gsap', 'lenis', 'framer-motion'],
+          'motion-vendor': ['gsap', 'lenis'],
           'react-vendor': ['react', 'react-dom', 'react-router-dom'],
         },
       },

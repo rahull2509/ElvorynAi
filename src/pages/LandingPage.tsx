@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { LandingNavbar } from '../components/landing/LandingNavbar';
 import { HeroSection } from '../components/landing/HeroSection';
@@ -9,10 +9,11 @@ import { ShowcaseGallery } from '../components/landing/ShowcaseGallery';
 import { WhyElvorynAi } from '../components/landing/WhyElvorynAi';
 import { FinalCTA } from '../components/landing/FinalCTA';
 import { LandingFooter } from '../components/landing/LandingFooter';
-import { AuthModal } from '../components/auth/AuthModal';
 import { useAuth } from '../context/AuthContext';
 import { useSmoothScroll, scrollToSection } from '../hooks/useSmoothScroll';
 import { api } from '../lib/api';
+
+const AuthModal = lazy(() => import('../components/auth/AuthModal'));
 
 export const LandingPage: React.FC = () => {
   useSmoothScroll(true);
@@ -114,12 +115,16 @@ export const LandingPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-alabaster text-ink">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+
       <LandingNavbar
         onOpenAuth={handleOpenAuth}
         onGetStarted={handleGetStarted}
       />
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <HeroSection
           prompt={prompt}
           onPromptChange={(val) => {
@@ -152,13 +157,17 @@ export const LandingPage: React.FC = () => {
         onStartBuilding={handleGetStarted}
       />
 
-      <AuthModal
-        open={authModalOpen}
-        initialMode={authMode}
-        pendingPrompt={pendingPrompt}
-        onClose={() => setAuthModalOpen(false)}
-        onSuccess={handleAuthSuccess}
-      />
+      {authModalOpen && (
+        <Suspense fallback={null}>
+          <AuthModal
+            open={authModalOpen}
+            initialMode={authMode}
+            pendingPrompt={pendingPrompt}
+            onClose={() => setAuthModalOpen(false)}
+            onSuccess={handleAuthSuccess}
+          />
+        </Suspense>
+      )}
     </div>
   );
 };

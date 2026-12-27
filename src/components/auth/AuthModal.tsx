@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AlertCircle, ArrowRight, Loader2, Sparkles, X } from 'lucide-react';
 import { ElvorynLogo } from '../brand/ElvorynLogo';
 import { useAuth } from '../../context/AuthContext';
@@ -19,6 +19,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   onSuccess,
 }) => {
   const { signIn, signUp } = useAuth();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
   const [mode, setMode] = useState<'signin' | 'signup'>(initialMode);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -31,13 +34,46 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     setError(null);
   }, [initialMode, open]);
 
+  // Manage focus entry, Tab trapping, Escape dismissal, and focus restoration
   useEffect(() => {
     if (!open) return;
+
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    const dialog = dialogRef.current;
+    if (dialog) {
+      const firstInput = dialog.querySelector<HTMLElement>('input, button');
+      window.setTimeout(() => firstInput?.focus(), 0);
+    }
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !submitting) onClose();
+      if (e.key === 'Escape' && !submitting) {
+        onClose();
+        return;
+      }
+      if (e.key === 'Tab' && dialog) {
+        const focusable = Array.from(
+          dialog.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
+
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      previousFocusRef.current?.focus();
+    };
   }, [open, submitting, onClose]);
 
   if (!open) return null;
@@ -70,7 +106,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         if (e.target === e.currentTarget && !submitting) onClose();
       }}
     >
-      <div className="relative w-full max-w-[440px] rounded-[28px] bg-porcelain border border-ink/10 shadow-elevated p-6 sm:p-8">
+      <div
+        ref={dialogRef}
+        className="relative w-full max-w-[440px] rounded-[28px] bg-porcelain border border-ink/10 shadow-elevated p-6 sm:p-8"
+      >
         <button
           type="button"
           onClick={onClose}
@@ -121,7 +160,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Alex Morgan"
-                className="w-full h-11 rounded-xl bg-alabaster border border-ink/12 px-3.5 text-[14px] text-ink placeholder:text-graphite/60 focus:border-cobalt focus:outline-none"
+                className="w-full h-11 rounded-xl bg-alabaster border border-ink/15 px-3.5 text-[14px] text-ink placeholder:text-graphite focus:border-cobalt focus:outline-none"
               />
             </div>
           )}
@@ -141,7 +180,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="alex@studio.dev"
-              className="w-full h-11 rounded-xl bg-alabaster border border-ink/12 px-3.5 text-[14px] text-ink placeholder:text-graphite/60 focus:border-cobalt focus:outline-none"
+              className="w-full h-11 rounded-xl bg-alabaster border border-ink/15 px-3.5 text-[14px] text-ink placeholder:text-graphite focus:border-cobalt focus:outline-none"
             />
           </div>
 
@@ -161,14 +200,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="At least 6 characters"
-              className="w-full h-11 rounded-xl bg-alabaster border border-ink/12 px-3.5 text-[14px] text-ink placeholder:text-graphite/60 focus:border-cobalt focus:outline-none"
+              className="w-full h-11 rounded-xl bg-alabaster border border-ink/15 px-3.5 text-[14px] text-ink placeholder:text-graphite focus:border-cobalt focus:outline-none"
             />
           </div>
 
           {error && (
             <div
               role="alert"
-              className="flex items-start gap-2 rounded-xl bg-vermilion/[0.08] border border-vermilion/25 px-3.5 py-2.5 text-[13px] text-[#B93515]"
+              className="flex items-start gap-2 rounded-xl bg-vermilion/[0.08] border border-vermilion/25 px-3.5 py-2.5 text-[13px] text-[#A82D10]"
             >
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{error}</span>
@@ -204,7 +243,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   setMode('signin');
                   setError(null);
                 }}
-                className="font-semibold text-ink hover:text-vermilion transition-colors"
+                className="font-semibold text-ink hover:text-vermilion-text transition-colors"
               >
                 Sign In
               </button>
@@ -218,7 +257,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   setMode('signup');
                   setError(null);
                 }}
-                className="font-semibold text-ink hover:text-vermilion transition-colors"
+                className="font-semibold text-ink hover:text-vermilion-text transition-colors"
               >
                 Create Account
               </button>
@@ -229,3 +268,5 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     </div>
   );
 };
+
+export default AuthModal;

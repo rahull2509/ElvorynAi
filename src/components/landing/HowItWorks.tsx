@@ -12,7 +12,7 @@ const STEPS = [
     subtitle: 'Write what you want to build.',
     detail:
       'Enter a short brief in the hero composer—or pick a starter template—describing the kind of interface and workflow you need.',
-    accent: '#E8522E',
+    accent: '#B93515',
     schematic: (
       <svg viewBox="0 0 180 86" fill="none" className="w-full h-20" aria-hidden="true">
         <rect x="6" y="10" width="168" height="66" rx="12" fill="#FFFFFF" stroke="#12131A" strokeOpacity="0.12" />
@@ -46,7 +46,7 @@ const STEPS = [
     subtitle: 'Shape the layout, tokens, or source code.',
     detail:
       'Use guided refinement prompts to update colors, corner radius, headings, or sections—or edit visual tokens and raw source files directly.',
-    accent: '#D98A1A',
+    accent: '#8C5303',
     schematic: (
       <svg viewBox="0 0 180 86" fill="none" className="w-full h-20" aria-hidden="true">
         <rect x="6" y="10" width="168" height="66" rx="12" fill="#161822" />
@@ -63,7 +63,7 @@ const STEPS = [
     subtitle: 'Test interactions across viewports.',
     detail:
       'Inspect your project inside the sandboxed live preview, test search and click states, and switch desktop, tablet, and mobile frames as you save.',
-    accent: '#0F8A64',
+    accent: '#0A6E4F',
     schematic: (
       <svg viewBox="0 0 180 86" fill="none" className="w-full h-20" aria-hidden="true">
         <rect x="12" y="10" width="118" height="66" rx="10" fill="#FFFFFF" stroke="#12131A" strokeOpacity="0.14" />
@@ -121,7 +121,7 @@ export const HowItWorks: React.FC = () => {
     <section id="how-it-works" ref={sectionRef} className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
         <div className="max-w-[680px] mb-14">
-          <span className="inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.16em] text-vermilion font-medium">
+          <span className="inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.16em] text-vermilion-text font-medium">
             <span className="w-6 h-px bg-vermilion" />
             How It Works
           </span>

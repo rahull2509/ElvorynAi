@@ -92,6 +92,9 @@ export const WorkspaceDashboard: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-alabaster text-ink">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       <header className="sticky top-0 z-30 border-b border-ink/[0.08] bg-porcelain/90 backdrop-blur-md">
         <div className="mx-auto max-w-[1260px] px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-6">
@@ -127,10 +130,10 @@ export const WorkspaceDashboard: React.FC = () => {
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1260px] px-4 sm:px-8 py-10 sm:py-14">
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-[1260px] px-4 sm:px-8 py-10 sm:py-14 focus:outline-none">
         {/* Quick New Project Composer */}
         <section className="rounded-[26px] bg-porcelain border border-ink/[0.09] p-6 sm:p-8 shadow-paper mb-10">
-          <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-vermilion font-semibold mb-2">
+          <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-vermilion-text font-semibold mb-2">
             <Sparkles className="w-3.5 h-3.5" />
             Build a New Application
           </div>
@@ -145,7 +148,7 @@ export const WorkspaceDashboard: React.FC = () => {
               disabled={creating}
               onChange={(e) => setPrompt(e.target.value)}
               placeholder="Describe the application you want to build..."
-              className="flex-1 h-12 rounded-2xl bg-alabaster border border-ink/12 px-4 text-[14.5px] text-ink placeholder:text-graphite/60 focus:border-cobalt focus:outline-none"
+              className="flex-1 h-12 rounded-2xl bg-alabaster border border-ink/15 px-4 text-[14.5px] text-ink placeholder:text-graphite focus:border-cobalt focus:outline-none"
             />
             <button
               type="submit"
@@ -192,7 +195,7 @@ export const WorkspaceDashboard: React.FC = () => {
             </div>
           ) : projects.length === 0 ? (
             <div className="rounded-[24px] bg-porcelain border border-dashed border-ink/15 p-10 text-center">
-              <FolderOpen className="w-8 h-8 text-graphite/60 mx-auto mb-3" />
+              <FolderOpen className="w-8 h-8 text-graphite mx-auto mb-3" />
               <h3 className="font-display font-semibold text-[18px] text-ink">
                 No projects yet
               </h3>
@@ -224,7 +227,7 @@ export const WorkspaceDashboard: React.FC = () => {
                         type="button"
                         onClick={() => handleDelete(proj.id)}
                         aria-label={`Delete ${proj.name}`}
-                        className="p-1.5 rounded-lg text-graphite/60 hover:text-vermilion hover:bg-vermilion/10 transition-colors"
+                        className="p-2 rounded-lg text-graphite hover:text-vermilion-text hover:bg-vermilion/10 transition-colors"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>

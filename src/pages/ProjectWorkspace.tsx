@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   AlertCircle,
@@ -22,15 +22,65 @@ import { useAuth } from '../context/AuthContext';
 import { api } from '../lib/api';
 import type { Project, ProjectFile, VisualTokens } from '../types/app';
 
-function buildPreviewSrcDoc(files: ProjectFile[]): string {
-  const html = files.find((f) => f.path === 'index.html')?.content || '<h1>Empty Project</h1>';
-  const css = files.find((f) => f.path === 'styles.css')?.content || '';
-  const js = files.find((f) => f.path === 'app.js')?.content || '';
-
-  return html
-    .replace('<link rel="stylesheet" href="styles.css" />', `<style>${css}</style>`)
-    .replace('<script src="app.js"></script>', `<script>${js}</script>`);
+function extractPreviewPayload(files: ProjectFile[]) {
+  return {
+    type: 'elvoryn-preview-render',
+    html: files.find((f) => f.path === 'index.html')?.content || '<h1>Empty Project</h1>',
+    css: files.find((f) => f.path === 'styles.css')?.content || '',
+    js: files.find((f) => f.path === 'app.js')?.content || '',
+  };
 }
+
+interface SandboxedPreviewFrameProps {
+  title: string;
+  files: ProjectFile[];
+  className: string;
+}
+
+const SandboxedPreviewFrame: React.FC<SandboxedPreviewFrameProps> = ({
+  title,
+  files,
+  className,
+}) => {
+  const iframeRef = React.useRef<HTMLIFrameElement>(null);
+  const [frameReady, setFrameReady] = useState(false);
+
+  const postFiles = React.useCallback(() => {
+    const win = iframeRef.current?.contentWindow;
+    if (!win) return;
+    win.postMessage(extractPreviewPayload(files), '*');
+  }, [files]);
+
+  useEffect(() => {
+    const onMessage = (event: MessageEvent) => {
+      if (
+        event.source === iframeRef.current?.contentWindow &&
+        event.data?.type === 'elvoryn-preview-ready'
+      ) {
+        setFrameReady(true);
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, []);
+
+  useEffect(() => {
+    if (frameReady) {
+      postFiles();
+    }
+  }, [frameReady, postFiles]);
+
+  return (
+    <iframe
+      ref={iframeRef}
+      title={title}
+      src="/preview-frame.html"
+      sandbox="allow-scripts"
+      onLoad={postFiles}
+      className={className}
+    />
+  );
+};
 
 export const ProjectWorkspace: React.FC = () => {
   const { projectId } = useParams<{ projectId: string }>();
@@ -90,7 +140,6 @@ export const ProjectWorkspace: React.FC = () => {
     };
   }, [authLoading, authenticated, navigate, projectId]);
 
-  const previewDoc = useMemo(() => buildPreviewSrcDoc(draftFiles), [draftFiles]);
   const selectedFile = draftFiles.find((f) => f.path === selectedFilePath) ?? draftFiles[0];
 
   const handleFileEdit = (content: string) => {
@@ -183,6 +232,9 @@ export const ProjectWorkspace: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-alabaster text-ink">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       {/* Workspace Topbar */}
       <header className="h-14 border-b border-ink/[0.09] bg-porcelain px-4 flex items-center justify-between gap-3 shrink-0">
         <div className="flex items-center gap-3 min-w-0">
@@ -195,7 +247,7 @@ export const ProjectWorkspace: React.FC = () => {
           </Link>
           <span className="h-5 w-px bg-ink/10" />
           <ElvorynLogo size="sm" />
-          <span className="hidden md:inline text-ink/30">/</span>
+          <span className="hidden md:inline text-graphite">/</span>
           <span className="font-display font-semibold text-[15px] text-ink truncate">
             {project.name}
           </span>
@@ -256,7 +308,11 @@ export const ProjectWorkspace: React.FC = () => {
       )}
 
       {/* Main Split Workspace */}
-      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100vh-3.5rem)]">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100vh-3.5rem)] focus:outline-none"
+      >
         {/* Left AI Assistant + File Explorer */}
         <aside className="lg:col-span-4 xl:col-span-3 border-b lg:border-b-0 lg:border-r border-ink/[0.09] bg-porcelain flex flex-col">
           {/* File Explorer Strip */}
@@ -277,7 +333,7 @@ export const ProjectWorkspace: React.FC = () => {
                     'flex items-center gap-2 px-2.5 py-1.5 rounded-xl font-mono text-[12px] transition-colors',
                     selectedFilePath === file.path && activeTab === 'code'
                       ? 'bg-ink text-porcelain'
-                      : 'text-ink/85 hover:bg-alabaster'
+                      : 'text-ink hover:bg-alabaster'
                   )}
                 >
                   <FileCode2 className="w-3.5 h-3.5 shrink-0" />
@@ -335,13 +391,13 @@ export const ProjectWorkspace: React.FC = () => {
                   disabled={refining}
                   onChange={(e) => setInstruction(e.target.value)}
                   placeholder="Ask AI to refine color, layout, or add a section..."
-                  className="flex-1 h-10 rounded-xl bg-porcelain border border-ink/12 px-3 text-[13px] text-ink placeholder:text-graphite/60 focus:border-cobalt focus:outline-none"
+                  className="flex-1 h-10 rounded-xl bg-porcelain border border-ink/15 px-3 text-[13px] text-ink placeholder:text-graphite focus:border-cobalt focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={refining || !instruction.trim()}
                   aria-label="Send refinement prompt"
-                  className="w-10 h-10 rounded-xl bg-vermilion text-porcelain flex items-center justify-center hover:bg-[#D54421] disabled:opacity-50 shrink-0"
+                  className="w-10 h-10 rounded-xl bg-[#C93D1B] text-porcelain flex items-center justify-center hover:bg-[#B33415] disabled:opacity-50 shrink-0"
                 >
                   {refining ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
@@ -387,10 +443,9 @@ export const ProjectWorkspace: React.FC = () => {
               </div>
 
               <div className="flex-1 flex justify-center">
-                <iframe
+                <SandboxedPreviewFrame
                   title={`${project.name} Live Preview`}
-                  srcDoc={previewDoc}
-                  sandbox="allow-scripts"
+                  files={draftFiles}
                   className={clsx(
                     'h-[680px] lg:h-full min-h-[560px] rounded-2xl bg-porcelain border border-ink/12 shadow-elevated transition-all duration-300',
                     viewport === 'desktop' && 'w-full',
@@ -510,17 +565,16 @@ export const ProjectWorkspace: React.FC = () => {
               </div>
 
               <div className="xl:col-span-7">
-                <iframe
+                <SandboxedPreviewFrame
                   title={`${project.name} Visual Editor Preview`}
-                  srcDoc={previewDoc}
-                  sandbox="allow-scripts"
+                  files={draftFiles}
                   className="w-full h-[600px] rounded-2xl bg-porcelain border border-ink/12 shadow-elevated"
                 />
               </div>
             </div>
           )}
         </section>
-      </div>
+      </main>
     </div>
   );
 };

@@ -354,12 +354,27 @@ const PillNav = ({
     const measure = () => {
       const track = trackRef.current;
       if (!track) return;
-      trackWidth = track.offsetWidth;
-      trackHeight = track.offsetHeight;
+      // Batch all DOM layout reads before any writes to avoid forced reflows
+      const nextTrackWidth = track.offsetWidth;
+      const nextTrackHeight = track.offsetHeight;
+      const pendingReaches: Array<{ slot: HTMLLIElement; reach: number }> = [];
+
       slotRefs.current.forEach((slot, index) => {
         if (!slot) return;
-        rects[index] = { left: slot.offsetLeft, width: slot.offsetWidth };
-        const reach = Math.ceil(2 * Math.sqrt((slot.offsetWidth / 2) ** 2 + slot.offsetHeight ** 2)) + 2;
+        const left = slot.offsetLeft;
+        const width = slot.offsetWidth;
+        const height = slot.offsetHeight;
+        rects[index] = { left, width };
+        if (settingsRef.current.hoverEffect === 'fill') {
+          const reach = Math.ceil(2 * Math.sqrt((width / 2) ** 2 + height ** 2)) + 2;
+          pendingReaches.push({ slot, reach });
+        }
+      });
+
+      trackWidth = nextTrackWidth;
+      trackHeight = nextTrackHeight;
+
+      pendingReaches.forEach(({ slot, reach }) => {
         slot.style.setProperty('--pn-fill', `${reach}px`);
       });
     };
@@ -587,10 +602,15 @@ const PillNav = ({
       }, 420);
     }
 
+    let resizeRaf = 0;
     const resizeObserver = new ResizeObserver(() => {
-      measure();
-      render();
-      wake();
+      if (resizeRaf) return;
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = 0;
+        measure();
+        render();
+        wake();
+      });
     });
     if (trackRef.current) resizeObserver.observe(trackRef.current);
     document.fonts?.ready?.then(() => engine.refresh()).catch(() => {});
@@ -599,6 +619,7 @@ const PillNav = ({
 
     return () => {
       cancelAnimationFrame(raf);
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
       window.clearTimeout(timer);
       resizeObserver.disconnect();
       window.removeEventListener('pointerup', engine.release);
@@ -609,7 +630,7 @@ const PillNav = ({
 
   useEffect(() => {
     engineRef.current?.refresh();
-  });
+  }, [activeIndex, collapsed, items.length]);
 
   useLayoutEffect(() => {
     const root = rootRef.current;

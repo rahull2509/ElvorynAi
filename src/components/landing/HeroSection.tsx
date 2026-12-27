@@ -1,5 +1,4 @@
-import React, { Component, Suspense, lazy, useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
+import React, { Component, Suspense, lazy, useEffect, useState } from 'react';
 import { PromptComposer } from './PromptComposer';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { scrollToSection } from '../../hooks/useSmoothScroll';
@@ -69,7 +68,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   composerHighlighted,
   textareaRef,
 }) => {
-  const sectionRef = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
   const [webglReady, setWebglReady] = useState(false);
 
@@ -77,26 +75,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     setWebglReady(detectWebGL());
   }, []);
 
-  useEffect(() => {
-    if (reducedMotion || !sectionRef.current) return;
-    const ctx = gsap.context(() => {
-      gsap.from('.hero-reveal', {
-        y: 22,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.09,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-      });
-    }, sectionRef);
-    return () => ctx.revert();
-  }, [reducedMotion]);
-
   return (
     <section
       id="top"
-      ref={sectionRef}
-      className="relative min-h-[88vh] sm:min-h-[92vh] flex flex-col justify-center items-center pt-28 sm:pt-32 pb-20 sm:pb-24 overflow-hidden"
+      className="relative min-h-[88svh] sm:min-h-[92svh] flex flex-col justify-center items-center pt-28 sm:pt-32 pb-20 sm:pb-24 overflow-hidden"
     >
       {/* GradientWaves WebGL Backdrop + Static Fallback */}
       <div className="absolute inset-0 z-0">
@@ -137,19 +119,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
       {/* Centered Editorial Hero Composition */}
       <div className="relative z-10 w-full mx-auto max-w-[1120px] px-4 sm:px-8 text-center">
-        <h1 className="hero-reveal mx-auto font-display font-semibold text-white tracking-[-0.032em] leading-[1.06] text-[38px] sm:text-[56px] lg:text-[66px] max-w-[16ch] drop-shadow-[0_2px_18px_rgba(20,72,168,0.2)]">
+        <h1 className="mx-auto font-display font-semibold text-white tracking-[-0.032em] leading-[1.08] text-[36px] sm:text-[54px] lg:text-[64px] max-w-[22ch] drop-shadow-[0_2px_18px_rgba(20,72,168,0.2)]">
           Dream it. Prompt it.{' '}
-          <span className="font-serif italic font-normal text-[#FFF6F0] underline decoration-vermilion/90 decoration-2 underline-offset-8">
+          <br className="hidden sm:inline" />
+          <span className="inline-block whitespace-nowrap font-serif italic font-normal text-[#FFF6F0] underline decoration-vermilion/90 decoration-2 underline-offset-8">
             Build it.
           </span>
         </h1>
 
-        <p className="hero-reveal mx-auto mt-5 text-[15.5px] sm:text-[18px] leading-[1.6] text-white/95 max-w-[54ch] drop-shadow-[0_1px_12px_rgba(20,72,168,0.18)]">
+        <p className="mx-auto mt-5 text-[15.5px] sm:text-[18px] leading-[1.6] text-white max-w-[54ch] drop-shadow-[0_1px_12px_rgba(14,48,128,0.28)]">
           Describe your idea. ElvorynAi turns your vision into a working application that you can explore, customize, and refine in your development workspace.
         </p>
 
         {/* Centered Prompt Composer */}
-        <div id="prompt-composer" className="hero-reveal w-full mt-8 sm:mt-10">
+        <div id="prompt-composer" className="w-full mt-8 sm:mt-10">
           <PromptComposer
             value={prompt}
             onChange={onPromptChange}

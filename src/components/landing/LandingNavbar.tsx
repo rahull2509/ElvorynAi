@@ -142,7 +142,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
             intro={false}
             collapse="never"
             barColor={scrolled ? 'rgba(255, 255, 255, 0.92)' : 'rgba(255, 255, 255, 0.16)'}
-            textColor={scrolled ? 'rgba(18, 19, 26, 0.68)' : 'rgba(255, 255, 255, 0.92)'}
+            textColor={scrolled ? 'rgba(18, 19, 26, 0.78)' : 'rgba(255, 255, 255, 0.94)'}
             highlightColor={scrolled ? '#12131A' : '#FFFFFF'}
             highlightTextColor={scrolled ? '#FFFFFF' : '#12131A'}
             ariaLabel="Primary Navigation"
@@ -201,7 +201,9 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
                 onClick={onGetStarted}
               >
                 <span>New Project</span>
-                <ArrowRight className="w-3.5 h-3.5 text-vermilion" />
+                <ArrowRight
+                  className={clsx('w-3.5 h-3.5', scrolled ? 'text-[#FF8566]' : 'text-vermilion-text')}
+                />
               </MagneticButton>
             </>
           ) : (
@@ -212,7 +214,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
             >
               <span>Sign Up</span>
               <ArrowRight
-                className={clsx('w-3.5 h-3.5', scrolled ? 'text-white' : 'text-vermilion')}
+                className={clsx('w-3.5 h-3.5', scrolled ? 'text-[#FF8566]' : 'text-vermilion-text')}
               />
             </MagneticButton>
           )}
@@ -237,7 +239,10 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="md:hidden mt-2.5 mx-auto max-w-[1180px] rounded-3xl porcelain-card p-5 shadow-elevated">
+        <nav
+          aria-label="Mobile navigation"
+          className="md:hidden mt-2.5 mx-auto max-w-[1180px] rounded-3xl porcelain-card p-5 shadow-elevated"
+        >
           <div className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => (
               <button
@@ -292,7 +297,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
               </MagneticButton>
             )}
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );

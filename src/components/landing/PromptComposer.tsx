@@ -75,6 +75,12 @@ export const PromptComposer: React.FC<PromptComposerProps> = ({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (!value) {
+      if (el.style.height && el.style.height !== '92px') {
+        el.style.height = '92px';
+      }
+      return;
+    }
     el.style.height = 'auto';
     el.style.height = `${Math.min(Math.max(el.scrollHeight, 92), 210)}px`;
   }, [value, ref]);
@@ -139,7 +145,7 @@ export const PromptComposer: React.FC<PromptComposerProps> = ({
             onChange={(e) => onChange(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Describe the application you want to build..."
-            className="w-full resize-none bg-transparent text-[15.5px] sm:text-[16.5px] leading-[1.6] text-ink placeholder:text-graphite/65 focus:outline-none disabled:opacity-60"
+            className="w-full min-h-[92px] resize-none bg-transparent text-[15.5px] sm:text-[16.5px] leading-[1.6] text-ink placeholder:text-graphite focus:outline-none disabled:opacity-60"
           />
         </div>
 

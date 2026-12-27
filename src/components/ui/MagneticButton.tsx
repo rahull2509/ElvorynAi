@@ -41,7 +41,7 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
     primary:
       'bg-ink text-porcelain hover:bg-[#1E202C] shadow-[0_1px_2px_rgba(18,19,26,0.12),0_10px_24px_-10px_rgba(18,19,26,0.35)]',
     accent:
-      'bg-vermilion text-porcelain hover:bg-[#D54421] shadow-[0_1px_2px_rgba(232,82,46,0.2),0_12px_28px_-10px_rgba(232,82,46,0.45)]',
+      'bg-[#C93D1B] text-porcelain hover:bg-[#B33415] shadow-[0_1px_2px_rgba(180,52,21,0.25),0_12px_28px_-10px_rgba(201,61,27,0.42)]',
     secondary:
       'bg-porcelain text-ink border border-ink/12 hover:border-ink/25 hover:bg-silk shadow-paper',
     ghost: 'bg-transparent text-ink hover:bg-ink/[0.05]',
