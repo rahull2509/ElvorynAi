@@ -68,8 +68,18 @@ export interface Project {
   updatedAt: string;
 }
 
+export interface ContactMessage {
+  id: string;
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  createdAt: string;
+}
+
 export interface DatabaseSchema {
   users: User[];
   sessions: SessionRecord[];
   projects: Project[];
+  contactMessages: ContactMessage[];
 }

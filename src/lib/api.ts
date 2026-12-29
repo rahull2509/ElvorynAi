@@ -77,4 +77,16 @@ export const api = {
     apiRequest<{ ok: boolean }>(`/api/projects/${projectId}`, {
       method: 'DELETE',
     }),
+
+  submitContact: (payload: {
+    name: string;
+    email: string;
+    subject: string;
+    message: string;
+    website?: string;
+  }) =>
+    apiRequest<{ ok: boolean; id: string; receivedAt: string }>('/api/contact', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
 };

@@ -24,7 +24,7 @@ if (fs.existsSync(distDir)) {
   );
   app.use(express.static(distDir));
   app.get('*', (req, res, next) => {
-    if (req.path.startsWith('/api')) {
+    if (req.path === '/api' || req.path.startsWith('/api/')) {
       next();
       return;
     }
