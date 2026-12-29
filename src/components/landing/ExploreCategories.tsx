@@ -10,6 +10,10 @@ interface CategorySpec {
   prompt: string;
   layers: string[];
   accent: string;
+  image?: string;
+  alt?: string;
+  imgClass?: string;
+  frameBg?: string;
 }
 
 const CATEGORIES: CategorySpec[] = [
@@ -22,7 +26,7 @@ const CATEGORIES: CategorySpec[] = [
     prompt:
       'Build a SaaS subscription workspace with active account metrics, retention cards, billing tabs, and interactive report filtering.',
     layers: ['Tab Navigation', 'Metric Strip', 'Search Filter', 'CSS Tokens'],
-    accent: '#2353E8',
+    accent: '#2266EE',
   },
   {
     id: 'dashboards',
@@ -33,7 +37,11 @@ const CATEGORIES: CategorySpec[] = [
     prompt:
       'Build an analytics dashboard with active workspace counts, retention metrics, latency watchlists, and interactive view filtering.',
     layers: ['KPI Cards', 'Watchlist Rows', 'Instant Search', 'Responsive Grid'],
-    accent: '#0F8A64',
+    accent: '#2266EE',
+    image: '/explore/dashboards.jpg',
+    alt: 'OpsPulse analytics dashboard preview featuring KPI cards, cobalt activity bar chart, and latency watchlist',
+    imgClass: 'object-center scale-[1.12]',
+    frameBg: 'bg-alabaster',
   },
   {
     id: 'ecommerce',
@@ -44,7 +52,11 @@ const CATEGORIES: CategorySpec[] = [
     prompt:
       'Create an editorial ecommerce storefront for minimalist home objects with collection tabs, stock badges, search filtering, and quick add.',
     layers: ['Storefront Header', 'Collection Tabs', 'Catalog Rows', 'Editable Theme'],
-    accent: '#E8522E',
+    accent: '#D94B26',
+    image: '/explore/ecommerce.jpg',
+    alt: 'Kanso Home minimalist ecommerce storefront preview showing Quiet Objects banner and three featured product cards',
+    imgClass: 'object-center scale-[1.14]',
+    frameBg: 'bg-vermilion-soft',
   },
   {
     id: 'websites',
@@ -56,6 +68,10 @@ const CATEGORIES: CategorySpec[] = [
       'Build a modern studio website for an architectural lighting studio with collections, project highlights, and searchable items.',
     layers: ['Hero Header', 'Section Tabs', 'Editable Copy', 'Responsive Layout'],
     accent: '#12131A',
+    image: '/explore/websites.jpg',
+    alt: 'Lumen Studio editorial website preview with architectural lighting photography and featured collections',
+    imgClass: 'object-center scale-[1.08]',
+    frameBg: 'bg-alabaster',
   },
   {
     id: 'ai-apps',
@@ -66,7 +82,11 @@ const CATEGORIES: CategorySpec[] = [
     prompt:
       'Create an AI knowledge workspace with prompt module tabs, recent summary items, live search filtering, and quick item creation.',
     layers: ['Workspace Shell', 'Module Tabs', 'Filterable Feed', 'Clean Markup'],
-    accent: '#2353E8',
+    accent: '#2266EE',
+    image: '/explore/ai-apps.jpg',
+    alt: 'Loom AI knowledge workspace preview featuring sidebar tabs, prompt composer, and four summary cards',
+    imgClass: 'object-center scale-[1.18]',
+    frameBg: 'bg-alabaster',
   },
   {
     id: 'admin',
@@ -77,7 +97,7 @@ const CATEGORIES: CategorySpec[] = [
     prompt:
       'Build an operations admin panel to track active workspaces, filter flagged entries, toggle status, and add operational notes.',
     layers: ['Admin Header', 'Status Toggles', 'Quick Search', 'Badge Tags'],
-    accent: '#D98A1A',
+    accent: '#2266EE',
   },
   {
     id: 'portfolios',
@@ -89,6 +109,10 @@ const CATEGORIES: CategorySpec[] = [
       'Build a responsive creative portfolio website with selected digital and print case studies, discipline tabs, and availability summary.',
     layers: ['Editorial Header', 'Work Index', 'Discipline Tabs', 'Token Styling'],
     accent: '#12131A',
+    image: '/explore/portfolios.jpg',
+    alt: 'Atelier Kanso creative portfolio preview with numbered project index and three tall editorial case-study thumbnails',
+    imgClass: 'object-center scale-[1.04]',
+    frameBg: 'bg-alabaster',
   },
   {
     id: 'internal',
@@ -99,142 +123,72 @@ const CATEGORIES: CategorySpec[] = [
     prompt:
       'Build an internal sprint tracker with progress metrics, priority labels, click-to-complete task rows, and quick task creation.',
     layers: ['Progress Strip', 'Priority Badges', 'Completion Toggle', 'Task Adder'],
-    accent: '#0F8A64',
+    accent: '#2266EE',
   },
 ];
 
 const CategoryPreviewVisual: React.FC<{ category: CategorySpec }> = ({ category }) => {
-  switch (category.id) {
-    case 'dashboards':
-      return (
-        <div className="space-y-3">
-          <div className="grid grid-cols-3 gap-2.5">
-            {[
-              { label: 'Monthly Vol.', val: '$84.9K', delta: '+21%' },
-              { label: 'Retention', val: '118%', delta: '+3.1%' },
-              { label: 'Median Resp.', val: '142ms', delta: '-18ms' },
-            ].map((k) => (
-              <div key={k.label} className="rounded-xl bg-porcelain border border-ink/[0.08] p-3">
-                <div className="text-[10.5px] text-graphite">{k.label}</div>
-                <div className="font-display font-semibold text-[16px] text-ink">{k.val}</div>
-                <div className="font-mono text-[10px] text-jade font-medium">{k.delta}</div>
-              </div>
-            ))}
-          </div>
-          <div className="rounded-xl bg-porcelain border border-ink/[0.08] p-3.5">
-            <div className="flex items-center justify-between text-[11px] font-medium text-graphite mb-3">
-              <span>Sample Activity Bars</span>
-              <span className="font-mono text-graphite">Illustrative</span>
-            </div>
-            <div className="flex items-end gap-2 h-24">
-              {[38, 52, 46, 68, 62, 84, 78, 94].map((h, i) => (
-                <div key={i} className="flex-1 flex flex-col items-center gap-1 h-full justify-end">
-                  <div
-                    className="w-full rounded-t-md transition-all"
-                    style={{
-                      height: `${h}%`,
-                      backgroundColor: i >= 6 ? '#0F8A64' : 'rgba(15,138,100,0.22)',
-                    }}
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      );
-    case 'ecommerce':
-      return (
-        <div className="grid grid-cols-2 gap-3">
-          {[
-            { name: 'Architectural Lamp', price: '$240', tag: 'Season 04', bg: 'bg-[#F3EBE1]' },
-            { name: 'Stoneware Carafe', price: '$98', tag: 'Bestseller', bg: 'bg-[#E9ECEF]' },
-          ].map((p) => (
-            <div key={p.name} className="rounded-xl bg-porcelain border border-ink/[0.08] p-3">
-              <div
-                className={clsx(
-                  'h-24 rounded-lg mb-2.5 flex items-end justify-between p-2.5',
-                  p.bg
-                )}
-              >
-                <span className="px-2 py-0.5 rounded-full bg-porcelain/90 text-[10px] font-medium text-ink">
-                  {p.tag}
-                </span>
-                <span className="w-6 h-6 rounded-full bg-[#C93D1B] text-porcelain text-[12px] flex items-center justify-center font-semibold">
-                  +
-                </span>
-              </div>
-              <div className="text-[12.5px] font-semibold text-ink">{p.name}</div>
-              <div className="text-[12px] font-mono text-vermilion-text font-medium">{p.price}</div>
-            </div>
-          ))}
-        </div>
-      );
-    case 'portfolios':
-      return (
-        <div className="rounded-xl bg-porcelain border border-ink/[0.08] p-4 space-y-3">
-          <div className="flex items-baseline justify-between border-b border-ink/[0.08] pb-2.5">
-            <span className="font-serif italic text-[22px] text-ink">Atelier Mono</span>
-            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-graphite">
-              Sample Archive
-            </span>
-          </div>
-          {[
-            { num: '01', title: 'Monolith Spatial Identity', year: '2026' },
-            { num: '02', title: 'Vespera Sound Engine', year: '2025' },
-            { num: '03', title: 'Kanso Architectural Press', year: '2025' },
-          ].map((work) => (
-            <div
-              key={work.num}
-              className="flex items-center justify-between py-1.5 border-b border-ink/[0.06] last:border-none"
-            >
-              <div className="flex items-center gap-3">
-                <span className="font-mono text-[11px] text-vermilion-text">{work.num}</span>
-                <span className="text-[13px] font-medium text-ink">{work.title}</span>
-              </div>
-              <span className="font-mono text-[11px] text-graphite">{work.year}</span>
-            </div>
-          ))}
-        </div>
-      );
-    default:
-      return (
-        <div className="rounded-xl bg-porcelain border border-ink/[0.08] p-4 space-y-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <span
-                className="w-2.5 h-2.5 rounded-full"
-                style={{ backgroundColor: category.accent }}
-              />
-              <span className="font-display font-semibold text-[14px] text-ink">
-                {category.label} Starter
-              </span>
-            </div>
-            <span className="font-mono text-[10.5px] px-2 py-0.5 rounded-full bg-limestone text-ink">
-              Blueprint
-            </span>
-          </div>
-          <div className="space-y-2">
-            {category.layers.slice(0, 3).map((layer, idx) => (
-              <div
-                key={layer}
-                className="flex items-center justify-between rounded-lg bg-alabaster border border-ink/[0.07] px-3 py-2.5"
-              >
-                <div className="flex items-center gap-2.5">
-                  <CheckCircle2
-                    className="w-3.5 h-3.5 shrink-0"
-                    style={{ color: category.accent }}
-                  />
-                  <span className="text-[12.5px] font-medium text-ink">{layer}</span>
-                </div>
-                <span className="font-mono text-[10px] text-graphite">
-                  Part 0{idx + 1}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      );
+  if (category.image) {
+    return (
+      <div
+        className={clsx(
+          'relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-ink/[0.08] shadow-sm',
+          category.frameBg ?? 'bg-alabaster'
+        )}
+      >
+        <img
+          src={category.image}
+          alt={category.alt ?? `${category.label} illustrative preview`}
+          width={1344}
+          height={756}
+          loading="lazy"
+          decoding="async"
+          className={clsx(
+            'w-full h-full object-cover transition-transform duration-500 ease-out',
+            category.imgClass ?? 'object-center'
+          )}
+        />
+      </div>
+    );
   }
+
+  return (
+    <div className="rounded-xl bg-porcelain border border-ink/[0.09] p-4 space-y-3">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <span
+            className="w-2.5 h-2.5 rounded-full"
+            style={{ backgroundColor: category.accent }}
+          />
+          <span className="font-display font-semibold text-[14px] text-ink">
+            {category.label} Starter
+          </span>
+        </div>
+        <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-alabaster border border-ink/[0.08] text-ink">
+          Blueprint
+        </span>
+      </div>
+      <div className="space-y-2">
+        {category.layers.slice(0, 3).map((layer, idx) => (
+          <div
+            key={layer}
+            className="flex items-center justify-between rounded-lg bg-alabaster border border-ink/[0.07] px-3 py-2.5"
+          >
+            <div className="flex items-center gap-2.5">
+              <CheckCircle2
+                className="w-3.5 h-3.5 shrink-0"
+                style={{ color: category.accent }}
+              />
+              <span className="text-[12.5px] font-medium text-ink">{layer}</span>
+            </div>
+            <span className="font-mono text-[11px] text-graphite">
+              Part 0{idx + 1}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 };
 
 interface ExploreCategoriesProps {
@@ -255,18 +209,22 @@ export const ExploreCategories: React.FC<ExploreCategoriesProps> = ({ onUsePromp
   return (
     <section
       id="explore"
-      className="relative py-20 sm:py-28 bg-limestone/55 border-y border-ink/[0.07]"
+      className="relative py-20 sm:py-28 border-y border-ink/[0.07]"
+      style={{
+        background:
+          'radial-gradient(60% 75% at 15% 85%, rgba(217, 75, 38, 0.08) 0%, transparent 70%), #EFECE4',
+      }}
     >
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
           <div>
-            <span className="inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.16em] text-cobalt font-medium">
+            <span className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-cobalt-deep">
               <span className="w-6 h-px bg-cobalt" />
               Explore Blueprints
             </span>
             <h2 className="mt-3 font-display font-semibold text-ink tracking-[-0.03em] leading-[1.08] text-[32px] sm:text-[44px] max-w-[19ch]">
               What are we{' '}
-              <span className="font-serif italic font-normal text-vermilion">
+              <span className="font-serif italic font-normal text-vermilion-text">
                 building today?
               </span>
             </h2>
@@ -316,7 +274,7 @@ export const ExploreCategories: React.FC<ExploreCategoriesProps> = ({ onUsePromp
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full bg-alabaster border border-ink/[0.08] px-3 py-1 mb-4">
                   <Layers className="w-3.5 h-3.5" style={{ color: current.accent }} />
-                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink">
                     {current.label}
                   </span>
                 </div>
@@ -331,7 +289,7 @@ export const ExploreCategories: React.FC<ExploreCategoriesProps> = ({ onUsePromp
                   {current.layers.map((layer) => (
                     <span
                       key={layer}
-                      className="px-3 py-1 rounded-full bg-alabaster border border-ink/[0.08] font-mono text-[11.5px] text-ink/85"
+                      className="px-3 py-1 rounded-full bg-alabaster border border-ink/[0.08] text-[12px] font-medium text-ink/90"
                     >
                       {layer}
                     </span>
@@ -339,10 +297,10 @@ export const ExploreCategories: React.FC<ExploreCategoriesProps> = ({ onUsePromp
                 </div>
               </div>
 
-              {/* Example Prompt Card */}
-              <div className="rounded-2xl bg-silk border border-ink/[0.09] p-4 sm:p-5">
+              {/* Warm Orange Centerpiece Sample Prompt Card */}
+              <div className="rounded-2xl bg-vermilion-soft border border-vermilion/20 p-4 sm:p-5">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-vermilion-text font-semibold">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.12em] text-vermilion-text font-semibold">
                     <Sparkles className="w-3 h-3" />
                     Sample Prompt
                   </span>
@@ -353,11 +311,11 @@ export const ExploreCategories: React.FC<ExploreCategoriesProps> = ({ onUsePromp
                 <button
                   type="button"
                   onClick={handleUsePrompt}
-                  className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-ink text-porcelain px-4 py-2 text-[13px] font-medium hover:bg-[#1E202C] transition-colors"
+                  className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-vermilion text-porcelain px-4 h-10 text-[13px] font-medium hover:bg-vermilion-hover transition-colors"
                 >
                   {justUsedId === current.id ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-jade" />
+                      <Check className="w-3.5 h-3.5 text-white" />
                       <span>Sent to Composer</span>
                     </>
                   ) : (
@@ -373,7 +331,7 @@ export const ExploreCategories: React.FC<ExploreCategoriesProps> = ({ onUsePromp
             {/* Right Illustrative Preview */}
             <div className="lg:col-span-6 rounded-2xl bg-alabaster/80 border border-ink/[0.08] p-5 sm:p-6 architectural-grid-fine flex flex-col justify-between">
               <div className="flex items-center justify-between gap-2 mb-4">
-                <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-graphite">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-graphite">
                   Illustrative Example · {current.label}
                 </span>
                 <span
@@ -382,9 +340,9 @@ export const ExploreCategories: React.FC<ExploreCategoriesProps> = ({ onUsePromp
                 />
               </div>
               <CategoryPreviewVisual category={current} />
-              <div className="mt-4 pt-3 border-t border-ink/[0.07] flex items-center justify-between font-mono text-[11px] text-graphite">
+              <div className="mt-4 pt-3 border-t border-ink/[0.07] flex items-center justify-between text-[11.5px] text-graphite">
                 <span>Sample layout visual</span>
-                <span>Generates HTML / CSS / JS</span>
+                <span className="font-mono text-[11px]">HTML / CSS / JS</span>
               </div>
             </div>
         </div>

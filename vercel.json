@@ -6,7 +6,7 @@
       "destination": "/api/index"
     },
     {
-      "source": "/((?!assets/|fonts/|favicon\\.svg|og-image\\.svg|robots\\.txt|sitemap\\.xml|preview-frame\\.html|preview-runner\\.js|api/).*)",
+      "source": "/((?!assets/|fonts/|showcase/|explore/|favicon\\.svg|og-image\\.svg|robots\\.txt|sitemap\\.xml|preview-frame\\.html|preview-runner\\.js|api/).*)",
       "destination": "/index.html"
     }
   ],
@@ -72,6 +72,24 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/showcase/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/explore/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, immutable"
         }
       ]
     }
