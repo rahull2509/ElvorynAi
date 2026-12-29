@@ -2,7 +2,14 @@ import crypto from 'crypto';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
-import type { DatabaseSchema, Project, PublicUser, SessionRecord, User } from './types.js';
+import type {
+  ContactMessage,
+  DatabaseSchema,
+  Project,
+  PublicUser,
+  SessionRecord,
+  User,
+} from './types.js';
 
 const DATA_DIR = process.env.VERCEL
   ? path.join(os.tmpdir(), 'elvorynai-data')
@@ -13,6 +20,7 @@ const DEFAULT_DB: DatabaseSchema = {
   users: [],
   sessions: [],
   projects: [],
+  contactMessages: [],
 };
 
 function ensureDbFile(): void {
@@ -33,6 +41,7 @@ export function readDb(): DatabaseSchema {
       users: Array.isArray(parsed.users) ? parsed.users : [],
       sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
       projects: Array.isArray(parsed.projects) ? parsed.projects : [],
+      contactMessages: Array.isArray(parsed.contactMessages) ? parsed.contactMessages : [],
     };
   } catch {
     return { ...DEFAULT_DB };
@@ -129,4 +138,11 @@ export function deleteProjectForUser(projectId: string, userId: string): boolean
   if (db.projects.length === before) return false;
   writeDb(db);
   return true;
+}
+
+export function saveContactMessage(msg: ContactMessage): ContactMessage {
+  const db = readDb();
+  db.contactMessages.push(msg);
+  writeDb(db);
+  return msg;
 }

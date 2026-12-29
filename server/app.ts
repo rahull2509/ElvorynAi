@@ -10,6 +10,7 @@ import {
   hashPassword,
   listProjectsForUser,
   readDb,
+  saveContactMessage,
   saveProject,
   toPublicUser,
   verifyPassword,
@@ -425,4 +426,73 @@ app.delete('/api/projects/:id', (req, res) => {
     return;
   }
   res.json({ ok: true });
+});
+
+// Lightweight in-memory rate limit for contact submissions (5 per 15 min per IP)
+const contactRateMap = new Map<string, number[]>();
+const CONTACT_WINDOW_MS = 15 * 60 * 1000;
+const CONTACT_MAX_PER_WINDOW = 5;
+
+app.post('/api/contact', (req, res) => {
+  const { name, email, subject, message, website } = req.body as {
+    name?: string;
+    email?: string;
+    subject?: string;
+    message?: string;
+    website?: string;
+  };
+
+  // Honeypot trap for automated spam bots
+  if (typeof website === 'string' && website.trim().length > 0) {
+    res.status(201).json({ ok: true, id: createId('msg'), receivedAt: new Date().toISOString() });
+    return;
+  }
+
+  const clientIp = req.ip || 'unknown';
+  const nowMs = Date.now();
+  const recent = (contactRateMap.get(clientIp) || []).filter((ts) => nowMs - ts < CONTACT_WINDOW_MS);
+  if (recent.length >= CONTACT_MAX_PER_WINDOW) {
+    res.status(429).json({ error: 'Too many messages sent recently. Please wait a few minutes and try again.' });
+    return;
+  }
+
+  const cleanName = (name || '').trim();
+  const cleanEmail = (email || '').trim().toLowerCase();
+  const cleanSubject = (subject || '').trim();
+  const cleanMessage = (message || '').trim();
+
+  if (cleanName.length < 2 || cleanName.length > 120) {
+    res.status(400).json({ error: 'Please enter your name (2–120 characters).' });
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail) || cleanEmail.length > 200) {
+    res.status(400).json({ error: 'Please enter a valid email address.' });
+    return;
+  }
+  if (cleanSubject.length < 3 || cleanSubject.length > 160) {
+    res.status(400).json({ error: 'Please enter a short subject (3–160 characters).' });
+    return;
+  }
+  if (cleanMessage.length < 10 || cleanMessage.length > 4000) {
+    res.status(400).json({ error: 'Please enter a message between 10 and 4,000 characters.' });
+    return;
+  }
+
+  recent.push(nowMs);
+  contactRateMap.set(clientIp, recent);
+
+  const saved = saveContactMessage({
+    id: createId('cnt'),
+    name: cleanName,
+    email: cleanEmail,
+    subject: cleanSubject,
+    message: cleanMessage,
+    createdAt: new Date().toISOString(),
+  });
+
+  res.status(201).json({
+    ok: true,
+    id: saved.id,
+    receivedAt: saved.createdAt,
+  });
 });
