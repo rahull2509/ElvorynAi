@@ -89,8 +89,8 @@ const WORKSPACE_SAMPLE_FILES: Record<string, string> = {
   </div>
 </section>`,
   'styles.css': `:root {
-  --accent: #2353E8;
-  --bg: #F5F6FA;
+  --accent: #2266EE;
+  --bg: #F7F5F0;
   --surface: #FFFFFF;
   --radius: 14px;
 }
@@ -115,7 +115,7 @@ const WORKSPACE_SAMPLE_FILES: Record<string, string> = {
   "name": "PulseMetrics Analytics",
   "category": "Dashboards",
   "visualTokens": {
-    "accentColor": "#2353E8",
+    "accentColor": "#2266EE",
     "borderRadius": 14
   },
   "generatedBy": "ElvorynAi"
@@ -127,7 +127,7 @@ export const ProductShowcase: React.FC = () => {
   const reducedMotion = useReducedMotion();
 
   const [activeCap, setActiveCap] = useState<CapabilityKey>('builder');
-  const [demoAccent, setDemoAccent] = useState('#2353E8');
+  const [demoAccent, setDemoAccent] = useState('#2266EE');
   const [demoRadius, setDemoRadius] = useState(14);
   const [previewViewport, setPreviewViewport] = useState<'desktop' | 'tablet' | 'mobile'>('desktop');
   const [selectedFile, setSelectedFile] = useState<string>('index.html');
@@ -158,15 +158,13 @@ export const ProductShowcase: React.FC = () => {
         {/* Editorial Section Header */}
         <div className="product-stagger grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12 sm:mb-16">
           <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.16em] text-vermilion-text font-medium">
-              <span className="w-6 h-px bg-vermilion" />
+            <span className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-cobalt">
+              <span className="w-6 h-px bg-cobalt" />
               Inside the Studio
             </span>
             <h2 className="mt-3 font-display font-semibold text-ink tracking-[-0.03em] leading-[1.06] text-[34px] sm:text-[46px]">
               Your idea deserves{' '}
-              <span className="font-serif italic font-normal text-cobalt">
-                more than a mockup.
-              </span>
+              <span className="text-cobalt">more than a mockup.</span>
             </h2>
           </div>
           <div className="lg:col-span-5 lg:pl-8">
@@ -198,8 +196,8 @@ export const ProductShowcase: React.FC = () => {
                   className={clsx(
                     'w-full text-left rounded-2xl p-4 sm:p-5 transition-all duration-200 border',
                     isActive
-                      ? 'bg-porcelain border-ink/15 shadow-paper'
-                      : 'bg-transparent border-transparent hover:bg-porcelain/65 hover:border-ink/[0.07]'
+                      ? 'bg-porcelain border-cobalt/30 shadow-paper'
+                      : 'bg-porcelain/50 border-ink/[0.06] hover:bg-porcelain hover:border-ink/15'
                   )}
                 >
                   <div className="flex items-start gap-3.5">
@@ -207,7 +205,7 @@ export const ProductShowcase: React.FC = () => {
                       className={clsx(
                         'w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors',
                         isActive
-                          ? 'bg-ink text-porcelain'
+                          ? 'bg-cobalt text-porcelain'
                           : 'bg-limestone text-graphite'
                       )}
                     >
@@ -218,11 +216,21 @@ export const ProductShowcase: React.FC = () => {
                         <h3 className="font-display font-semibold text-[17px] text-ink">
                           {cap.title}
                         </h3>
-                        <span className="font-mono text-[11px] text-graphite">
+                        <span
+                          className={clsx(
+                            'font-mono text-[11px] font-medium',
+                            isActive ? 'text-cobalt' : 'text-graphite'
+                          )}
+                        >
                           {cap.index}
                         </span>
                       </div>
-                      <p className="text-[13px] font-medium text-cobalt mt-0.5">
+                      <p
+                        className={clsx(
+                          'text-[13px] font-medium mt-0.5',
+                          isActive ? 'text-cobalt-deep' : 'text-graphite'
+                        )}
+                      >
                         {cap.subtitle}
                       </p>
                       {isActive && (
@@ -241,26 +249,26 @@ export const ProductShowcase: React.FC = () => {
           <div className="lg:col-span-7 lg:sticky lg:top-24">
             <div className="rounded-[28px] bg-porcelain border border-ink/[0.1] shadow-elevated overflow-hidden">
               {/* Architectural Tour Chrome */}
-              <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3.5 bg-silk border-b border-ink/[0.08]">
+              <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3.5 bg-alabaster/70 border-b border-ink/[0.09]">
                 <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-vermilion/85" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-amber/85" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-jade/85" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-cobalt" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-ink/15" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-ink/15" />
                   <span className="ml-2 font-mono text-[11.5px] text-graphite">
                     product-tour / {activeCap}
                   </span>
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-cobalt/10 text-cobalt px-2.5 py-0.5 font-mono text-[10.5px] font-medium">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-cobalt-soft text-cobalt-deep px-3 py-1 text-[11px] font-semibold">
                   Product Tour · Local Demo
                 </span>
               </div>
 
               {/* Dynamic Local Demo Body */}
-              <div role="tabpanel" className="p-5 sm:p-7 min-h-[400px] bg-alabaster/45 architectural-grid-fine">
+              <div role="tabpanel" className="p-5 sm:p-7 min-h-[400px] bg-alabaster/50 architectural-grid-fine">
                 {activeCap === 'builder' && (
                   <div className="space-y-5">
-                    <div className="rounded-2xl bg-porcelain border border-ink/10 p-4 shadow-sm">
-                      <div className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-vermilion-text mb-1.5">
+                    <div className="rounded-2xl bg-porcelain border border-ink/[0.09] p-4 shadow-sm">
+                      <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-cobalt-deep mb-1.5">
                         Sample Prompt Input
                       </div>
                       <p className="text-[14.5px] text-ink font-medium">
@@ -274,39 +282,41 @@ export const ProductShowcase: React.FC = () => {
                         {
                           file: 'index.html',
                           note: 'Navigation tabs, KPI strip, search bar, and list mount',
-                          color: 'bg-vermilion/10 text-vermilion-text',
+                          highlighted: false,
                         },
                         {
                           file: 'styles.css',
                           note: 'CSS variables (--accent, --bg, --radius) and layout rules',
-                          color: 'bg-cobalt/10 text-cobalt',
+                          highlighted: true,
                         },
                         {
                           file: 'app.js',
                           note: 'Client-side filtering, tab state, status toggle, and add-item logic',
-                          color: 'bg-amber/15 text-[#7A4B04]',
+                          highlighted: false,
                         },
                         {
                           file: 'elvoryn.config.json',
                           note: 'Saved project metadata, category, and visual token values',
-                          color: 'bg-jade/10 text-jade',
+                          highlighted: false,
                         },
                       ].map((item) => (
                         <div
                           key={item.file}
-                          className="rounded-2xl bg-porcelain border border-ink/[0.08] p-4 shadow-sm"
+                          className="rounded-2xl bg-porcelain border border-ink/[0.09] p-4 shadow-sm"
                         >
-                          <div className="flex items-center justify-between mb-2">
+                          <div className="flex items-center justify-between gap-2 mb-2">
                             <span className="font-mono text-[12.5px] font-semibold text-ink">
                               {item.file}
                             </span>
                             <span
                               className={clsx(
-                                'px-2 py-0.5 rounded-full font-mono text-[10px] font-medium',
-                                item.color
+                                'px-2.5 py-0.5 rounded-full text-[11px] font-medium shrink-0',
+                                item.highlighted
+                                  ? 'bg-cobalt-soft text-cobalt-deep'
+                                  : 'bg-alabaster border border-ink/[0.09] text-graphite'
                               )}
                             >
-                              Blueprint File
+                              Blueprint
                             </span>
                           </div>
                           <p className="text-[12.5px] text-graphite leading-relaxed">
@@ -347,9 +357,9 @@ export const ProductShowcase: React.FC = () => {
                       </button>
                     </div>
 
-                    <div className="rounded-2xl bg-porcelain border border-ink/10 p-4 sm:p-5 space-y-3 shadow-sm">
+                    <div className="rounded-2xl bg-porcelain border border-ink/[0.09] p-4 sm:p-5 space-y-3 shadow-sm">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-cobalt font-semibold">
+                        <span className="text-[11px] uppercase tracking-[0.12em] text-cobalt-deep font-semibold">
                           Sample Rule-Based Diff
                         </span>
                         <span className="font-mono text-[11px] text-graphite">
@@ -362,8 +372,8 @@ export const ProductShowcase: React.FC = () => {
                       {assistPreset === 'accent' ? (
                         <pre className="rounded-xl bg-limestone/70 p-3.5 font-mono text-[12px] overflow-x-auto leading-relaxed text-ink">
 {`  :root {
--   --accent: #2353E8;
-+   --accent: #0F8A64;
+-   --accent: #2266EE;
++   --accent: #0A6E4F;
     --radius: 14px;
   }`}
                         </pre>
@@ -381,12 +391,12 @@ export const ProductShowcase: React.FC = () => {
                         style={{
                           borderColor:
                             assistPreset === 'accent'
-                              ? 'rgba(15, 138, 100, 0.35)'
-                              : 'rgba(35, 83, 232, 0.35)',
+                              ? 'rgba(10, 110, 79, 0.30)'
+                              : 'rgba(34, 102, 238, 0.30)',
                           background:
                             assistPreset === 'accent'
-                              ? 'rgba(15, 138, 100, 0.06)'
-                              : 'rgba(35, 83, 232, 0.06)',
+                              ? 'rgba(10, 110, 79, 0.06)'
+                              : 'rgba(34, 102, 238, 0.06)',
                         }}
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -399,7 +409,7 @@ export const ProductShowcase: React.FC = () => {
                             className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-porcelain"
                             style={{
                               backgroundColor:
-                                assistPreset === 'accent' ? '#0A6E4F' : '#2353E8',
+                                assistPreset === 'accent' ? '#0A6E4F' : '#2266EE',
                             }}
                           >
                             Tour Preview
@@ -413,13 +423,13 @@ export const ProductShowcase: React.FC = () => {
                 {activeCap === 'visual' && (
                   <div className="space-y-4">
                     {/* Local demo visual token controls */}
-                    <div className="rounded-2xl bg-porcelain border border-ink/10 p-4 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+                    <div className="rounded-2xl bg-porcelain border border-ink/[0.09] p-4 flex flex-wrap items-center justify-between gap-4 shadow-sm">
                       <div>
-                        <div className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-graphite mb-2">
+                        <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-graphite mb-2">
                           Demo Accent Color
                         </div>
                         <div className="flex items-center gap-2">
-                          {['#2353E8', '#E8522E', '#0F8A64', '#D98A1A', '#12131A'].map(
+                          {['#2266EE', '#C93D1B', '#0A6E4F', '#12131A'].map(
                             (hex) => (
                               <button
                                 key={hex}
@@ -440,9 +450,9 @@ export const ProductShowcase: React.FC = () => {
                       </div>
 
                       <div className="min-w-[160px] flex-1 max-w-[220px]">
-                        <div className="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.12em] text-graphite mb-2">
+                        <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.12em] text-graphite mb-2">
                           <span>Demo Radius</span>
-                          <span className="text-ink font-semibold">{demoRadius}px</span>
+                          <span className="font-mono text-ink font-semibold">{demoRadius}px</span>
                         </div>
                         <input
                           type="range"
@@ -464,7 +474,7 @@ export const ProductShowcase: React.FC = () => {
                       <div className="flex items-center justify-between gap-3 mb-4">
                         <div>
                           <div
-                            className="font-mono text-[10px] uppercase tracking-[0.14em] font-semibold"
+                            className="text-[11px] uppercase tracking-[0.12em] font-semibold"
                             style={{ color: demoAccent }}
                           >
                             Local Demo Card
@@ -508,7 +518,7 @@ export const ProductShowcase: React.FC = () => {
                 {activeCap === 'preview' && (
                   <div className="space-y-4">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-graphite">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-graphite">
                         Sample Viewport Switcher
                       </span>
                       <div className="inline-flex rounded-full bg-porcelain border border-ink/10 p-1">
@@ -551,7 +561,7 @@ export const ProductShowcase: React.FC = () => {
                           <span className="font-display font-semibold text-[13.5px] text-ink">
                             Cadence Board (Sample)
                           </span>
-                          <span className="px-2 py-0.5 rounded-full bg-jade/10 text-jade font-mono text-[10px]">
+                          <span className="px-2.5 py-0.5 rounded-full bg-jade/10 text-jade text-[11px] font-semibold">
                             72% Sprint
                           </span>
                         </div>
@@ -570,7 +580,7 @@ export const ProductShowcase: React.FC = () => {
                                 <div className="text-[12px] font-semibold text-ink">
                                   {task}
                                 </div>
-                                <div className="mt-1.5 font-mono text-[10px] text-graphite">
+                                <div className="mt-1.5 text-[11px] text-graphite">
                                   {idx === 0
                                     ? 'In Progress'
                                     : idx === 1
@@ -588,8 +598,8 @@ export const ProductShowcase: React.FC = () => {
 
                 {activeCap === 'workspace' && (
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
-                    <div className="sm:col-span-4 rounded-2xl bg-porcelain border border-ink/10 p-3 space-y-1">
-                      <div className="px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-graphite">
+                    <div className="sm:col-span-4 rounded-2xl bg-porcelain border border-ink/[0.09] p-3 space-y-1">
+                      <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-graphite">
                         Sample Files
                       </div>
                       {Object.keys(WORKSPACE_SAMPLE_FILES).map((file) => (
@@ -601,7 +611,7 @@ export const ProductShowcase: React.FC = () => {
                             'w-full flex items-center gap-2 px-2.5 py-2 rounded-xl font-mono text-[12px] transition-colors',
                             selectedFile === file
                               ? 'bg-ink text-porcelain'
-                              : 'text-ink/80 hover:bg-limestone'
+                              : 'text-ink/85 hover:bg-limestone'
                           )}
                         >
                           <FileCode2 className="w-3.5 h-3.5 shrink-0" />
@@ -609,10 +619,10 @@ export const ProductShowcase: React.FC = () => {
                         </button>
                       ))}
                     </div>
-                    <div className="sm:col-span-8 rounded-2xl bg-[#161822] text-[#EDF0F7] p-4 font-mono text-[12px] leading-relaxed overflow-x-auto">
-                      <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-white/15 text-[11px] text-[#CBD2E1]">
+                    <div className="sm:col-span-8 rounded-2xl bg-[#171923] text-white/95 p-4 font-mono text-[12px] leading-relaxed overflow-x-auto">
+                      <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-white/15 text-[11px] text-white/80">
                         <span className="inline-flex items-center gap-1.5">
-                          <Code2 className="w-3.5 h-3.5 text-[#FF8A6B]" />
+                          <Code2 className="w-3.5 h-3.5 text-white/85" />
                           {selectedFile}
                         </span>
                         <span>Read-only sample</span>
@@ -626,7 +636,7 @@ export const ProductShowcase: React.FC = () => {
               </div>
 
               {/* Explicit Tour Disclosure Footer */}
-              <div className="px-4 sm:px-5 py-3 bg-silk border-t border-ink/[0.08] flex items-center gap-2 text-[12px] text-graphite">
+              <div className="px-4 sm:px-5 py-3 bg-alabaster/70 border-t border-ink/[0.09] flex items-center gap-2 text-[12px] text-graphite">
                 <Info className="w-3.5 h-3.5 text-cobalt shrink-0" />
                 <span>
                   Local interactive tour only—submit a prompt in the hero above to create

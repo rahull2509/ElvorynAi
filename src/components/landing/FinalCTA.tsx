@@ -10,28 +10,28 @@ export const FinalCTA: React.FC<FinalCTAProps> = ({ onStartBuilding }) => {
   return (
     <section className="relative py-16 sm:py-24">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
-        <div className="relative overflow-hidden rounded-[34px] bg-porcelain border border-ink/[0.11] shadow-elevated px-6 sm:px-12 lg:px-16 py-14 sm:py-20">
-          {/* Subtle architectural drafting grid & sunlit corner aura */}
+        <div className="relative overflow-hidden rounded-[28px] bg-porcelain border border-ink/[0.09] shadow-elevated px-6 sm:px-12 lg:px-16 py-14 sm:py-20">
+          {/* Subtle architectural drafting grid & single cobalt corner glow */}
           <div className="absolute inset-0 architectural-grid-fine opacity-70 pointer-events-none" />
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                'radial-gradient(55% 75% at 88% 15%, rgba(35,83,232,0.12) 0%, transparent 70%), radial-gradient(50% 70% at 10% 85%, rgba(232,82,46,0.12) 0%, transparent 70%)',
+                'radial-gradient(58% 80% at 90% 18%, rgba(34,102,238,0.11) 0%, transparent 72%)',
             }}
           />
 
           <div className="relative z-10 max-w-[780px]">
-            <div className="inline-flex items-center gap-2 rounded-full bg-alabaster border border-ink/[0.09] px-3.5 py-1.5 mb-6">
-              <Sparkles className="w-3.5 h-3.5 text-vermilion" />
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink font-medium">
+            <div className="inline-flex items-center gap-2 rounded-full bg-cobalt-soft border border-cobalt/15 px-3.5 py-1.5 mb-6">
+              <Sparkles className="w-3.5 h-3.5 text-cobalt" />
+              <span className="text-[11px] uppercase tracking-[0.12em] text-cobalt-deep font-semibold">
                 Start Your Next Project
               </span>
             </div>
 
             <h2 className="font-display font-semibold text-ink tracking-[-0.035em] leading-[1.04] text-[36px] sm:text-[52px] lg:text-[60px]">
               Got an idea?{' '}
-              <span className="font-serif italic font-normal text-editorial-gradient">
+              <span className="font-serif italic font-normal text-cobalt">
                 Let&apos;s make it real.
               </span>
             </h2>
@@ -42,7 +42,7 @@ export const FinalCTA: React.FC<FinalCTAProps> = ({ onStartBuilding }) => {
               your workspace.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               <MagneticButton
                 variant="accent"
                 size="lg"
@@ -51,7 +51,7 @@ export const FinalCTA: React.FC<FinalCTAProps> = ({ onStartBuilding }) => {
                 <span>Start Building</span>
                 <ArrowRight className="w-4 h-4" />
               </MagneticButton>
-              <span className="font-mono text-[12px] text-graphite">
+              <span className="text-[13px] font-medium text-graphite">
                 Describe · Generate · Refine · Preview
               </span>
             </div>

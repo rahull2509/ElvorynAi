@@ -12,14 +12,13 @@ const STEPS = [
     subtitle: 'Write what you want to build.',
     detail:
       'Enter a short brief in the hero composer—or pick a starter template—describing the kind of interface and workflow you need.',
-    accent: '#B93515',
     schematic: (
       <svg viewBox="0 0 180 86" fill="none" className="w-full h-20" aria-hidden="true">
         <rect x="6" y="10" width="168" height="66" rx="12" fill="#FFFFFF" stroke="#12131A" strokeOpacity="0.12" />
         <rect x="20" y="26" width="96" height="7" rx="3.5" fill="#12131A" />
-        <rect x="20" y="40" width="132" height="5" rx="2.5" fill="#12131A" fillOpacity="0.22" />
-        <rect x="20" y="51" width="84" height="5" rx="2.5" fill="#12131A" fillOpacity="0.22" />
-        <rect x="132" y="52" width="28" height="14" rx="7" fill="#E8522E" />
+        <rect x="20" y="40" width="132" height="5" rx="2.5" fill="#12131A" fillOpacity="0.2" />
+        <rect x="20" y="51" width="84" height="5" rx="2.5" fill="#12131A" fillOpacity="0.2" />
+        <rect x="132" y="52" width="28" height="14" rx="7" fill="#D94B26" />
       </svg>
     ),
   },
@@ -29,14 +28,13 @@ const STEPS = [
     subtitle: 'Scaffold a structured starter blueprint.',
     detail:
       'ElvorynAi classifies your brief into a matching category blueprint and writes four editable files—index.html, styles.css, app.js, and config JSON—to your project.',
-    accent: '#2353E8',
     schematic: (
       <svg viewBox="0 0 180 86" fill="none" className="w-full h-20" aria-hidden="true">
         <rect x="10" y="12" width="52" height="62" rx="10" fill="#FFFFFF" stroke="#12131A" strokeOpacity="0.12" />
-        <rect x="74" y="12" width="96" height="27" rx="8" fill="#2353E8" fillOpacity="0.12" stroke="#2353E8" strokeOpacity="0.35" />
+        <rect x="74" y="12" width="96" height="27" rx="8" fill="#2266EE" fillOpacity="0.1" stroke="#2266EE" strokeOpacity="0.35" />
         <rect x="74" y="47" width="44" height="27" rx="8" fill="#FFFFFF" stroke="#12131A" strokeOpacity="0.12" />
         <rect x="126" y="47" width="44" height="27" rx="8" fill="#12131A" />
-        <path d="M62 43H74" stroke="#2353E8" strokeWidth="2" strokeDasharray="3 3" />
+        <path d="M62 43H74" stroke="#2266EE" strokeWidth="2" strokeDasharray="3 3" />
       </svg>
     ),
   },
@@ -46,14 +44,13 @@ const STEPS = [
     subtitle: 'Shape the layout, tokens, or source code.',
     detail:
       'Use guided refinement prompts to update colors, corner radius, headings, or sections—or edit visual tokens and raw source files directly.',
-    accent: '#8C5303',
     schematic: (
       <svg viewBox="0 0 180 86" fill="none" className="w-full h-20" aria-hidden="true">
-        <rect x="6" y="10" width="168" height="66" rx="12" fill="#161822" />
+        <rect x="6" y="10" width="168" height="66" rx="12" fill="#171923" />
         <rect x="20" y="24" width="64" height="5" rx="2.5" fill="#F7F5F0" fillOpacity="0.45" />
-        <rect x="20" y="36" width="124" height="10" rx="4" fill="#0F8A64" fillOpacity="0.28" />
-        <rect x="26" y="39" width="88" height="4" rx="2" fill="#4ADE80" />
-        <rect x="20" y="54" width="102" height="5" rx="2.5" fill="#E8522E" />
+        <rect x="20" y="36" width="124" height="10" rx="4" fill="#2266EE" fillOpacity="0.28" />
+        <rect x="26" y="39" width="88" height="4" rx="2" fill="#EDF3FE" />
+        <rect x="20" y="54" width="102" height="5" rx="2.5" fill="#D94B26" />
       </svg>
     ),
   },
@@ -63,15 +60,14 @@ const STEPS = [
     subtitle: 'Test interactions across viewports.',
     detail:
       'Inspect your project inside the sandboxed live preview, test search and click states, and switch desktop, tablet, and mobile frames as you save.',
-    accent: '#0A6E4F',
     schematic: (
       <svg viewBox="0 0 180 86" fill="none" className="w-full h-20" aria-hidden="true">
         <rect x="12" y="10" width="118" height="66" rx="10" fill="#FFFFFF" stroke="#12131A" strokeOpacity="0.14" />
-        <rect x="22" y="22" width="98" height="14" rx="4" fill="#0F8A64" fillOpacity="0.15" />
+        <rect x="22" y="22" width="98" height="14" rx="4" fill="#2266EE" fillOpacity="0.12" />
         <rect x="22" y="42" width="44" height="24" rx="5" fill="#EFECE4" />
         <rect x="72" y="42" width="48" height="24" rx="5" fill="#EFECE4" />
-        <rect x="138" y="24" width="30" height="52" rx="7" fill="#FFFFFF" stroke="#0F8A64" strokeWidth="1.5" />
-        <circle cx="153" cy="68" r="2.5" fill="#0F8A64" />
+        <rect x="138" y="24" width="30" height="52" rx="7" fill="#FFFFFF" stroke="#2266EE" strokeWidth="1.5" />
+        <circle cx="153" cy="68" r="2.5" fill="#2266EE" />
       </svg>
     ),
   },
@@ -121,15 +117,13 @@ export const HowItWorks: React.FC = () => {
     <section id="how-it-works" ref={sectionRef} className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
         <div className="max-w-[680px] mb-14">
-          <span className="inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.16em] text-vermilion-text font-medium">
-            <span className="w-6 h-px bg-vermilion" />
+          <span className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-cobalt-deep">
+            <span className="w-6 h-px bg-cobalt" />
             How It Works
           </span>
           <h2 className="mt-3 font-display font-semibold text-ink tracking-[-0.03em] leading-[1.07] text-[32px] sm:text-[46px]">
             From first thought to{' '}
-            <span className="font-serif italic font-normal text-cobalt">
-              first version.
-            </span>
+            <span className="text-cobalt">first version.</span>
           </h2>
         </div>
 
@@ -137,7 +131,7 @@ export const HowItWorks: React.FC = () => {
         <div className="hidden lg:block relative h-px bg-ink/10 mb-10">
           <div
             ref={progressRef}
-            className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-vermilion via-cobalt to-jade origin-left"
+            className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-cobalt via-cobalt-deep to-vermilion-bright origin-left"
           />
         </div>
 
@@ -149,13 +143,7 @@ export const HowItWorks: React.FC = () => {
             >
               <div>
                 <div className="flex items-center justify-between mb-5">
-                  <span
-                    className="font-mono text-[12px] font-semibold px-2.5 py-1 rounded-full"
-                    style={{
-                      backgroundColor: `${step.accent}16`,
-                      color: step.accent,
-                    }}
-                  >
+                  <span className="font-mono text-[12px] font-semibold px-2.5 py-1 rounded-full bg-cobalt-soft text-cobalt-deep">
                     {step.num} — {step.title}
                   </span>
                 </div>

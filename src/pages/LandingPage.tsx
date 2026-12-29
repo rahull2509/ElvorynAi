@@ -44,18 +44,22 @@ export const LandingPage: React.FC = () => {
 
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState<'signin' | 'signup'>('signup');
-  const [belowFoldReady, setBelowFoldReady] = useState(false);
 
-  // Yield first paint to Hero LCP before mounting below-the-fold sections
+  // Support direct hash links (e.g. /#explore) once lazy section chunks mount
   useEffect(() => {
-    let cancelled = false;
-    const rafId = requestAnimationFrame(() => {
-      if (!cancelled) setBelowFoldReady(true);
-    });
-    return () => {
-      cancelled = true;
-      cancelAnimationFrame(rafId);
-    };
+    const hash = window.location.hash.replace('#', '');
+    if (!hash) return;
+    let tries = 0;
+    const timer = window.setInterval(() => {
+      const target = document.getElementById(hash);
+      if (target) {
+        window.clearInterval(timer);
+        scrollToSection(hash);
+      } else if (++tries > 20) {
+        window.clearInterval(timer);
+      }
+    }, 100);
+    return () => window.clearInterval(timer);
   }, []);
 
   const focusComposerWithHighlight = useCallback(() => {
@@ -166,43 +170,39 @@ export const LandingPage: React.FC = () => {
           textareaRef={textareaRef}
         />
 
-        {belowFoldReady && (
-          <div className="below-fold-defer">
-            <Suspense fallback={<div className="min-h-[680px]" aria-hidden="true" />}>
-              <ProductShowcase />
-            </Suspense>
+        <div className="below-fold-defer">
+          <Suspense fallback={<div id="product" className="min-h-[680px]" aria-hidden="true" />}>
+            <ProductShowcase />
+          </Suspense>
 
-            <Suspense fallback={<div className="min-h-[620px]" aria-hidden="true" />}>
-              <ExploreCategories onUsePrompt={handleUseExamplePrompt} />
-            </Suspense>
+          <Suspense fallback={<div id="explore" className="min-h-[620px]" aria-hidden="true" />}>
+            <ExploreCategories onUsePrompt={handleUseExamplePrompt} />
+          </Suspense>
 
-            <Suspense fallback={<div className="min-h-[540px]" aria-hidden="true" />}>
-              <HowItWorks />
-            </Suspense>
+          <Suspense fallback={<div id="how-it-works" className="min-h-[540px]" aria-hidden="true" />}>
+            <HowItWorks />
+          </Suspense>
 
-            <Suspense fallback={<div className="min-h-[680px]" aria-hidden="true" />}>
-              <ShowcaseGallery onUsePrompt={handleUseExamplePrompt} />
-            </Suspense>
+          <Suspense fallback={<div id="showcase" className="min-h-[680px]" aria-hidden="true" />}>
+            <ShowcaseGallery onUsePrompt={handleUseExamplePrompt} />
+          </Suspense>
 
-            <Suspense fallback={<div className="min-h-[580px]" aria-hidden="true" />}>
-              <WhyElvorynAi />
-            </Suspense>
+          <Suspense fallback={<div id="why" className="min-h-[580px]" aria-hidden="true" />}>
+            <WhyElvorynAi />
+          </Suspense>
 
-            <Suspense fallback={<div className="min-h-[380px]" aria-hidden="true" />}>
-              <FinalCTA onStartBuilding={handleGetStarted} />
-            </Suspense>
-          </div>
-        )}
+          <Suspense fallback={<div className="min-h-[380px]" aria-hidden="true" />}>
+            <FinalCTA onStartBuilding={handleGetStarted} />
+          </Suspense>
+        </div>
       </main>
 
-      {belowFoldReady && (
-        <Suspense fallback={<div className="min-h-[420px]" aria-hidden="true" />}>
-          <LandingFooter
-            onOpenAuth={handleOpenAuth}
-            onStartBuilding={handleGetStarted}
-          />
-        </Suspense>
-      )}
+      <Suspense fallback={<div className="min-h-[420px]" aria-hidden="true" />}>
+        <LandingFooter
+          onOpenAuth={handleOpenAuth}
+          onStartBuilding={handleGetStarted}
+        />
+      </Suspense>
 
       {authModalOpen && (
         <Suspense fallback={null}>

@@ -71,59 +71,53 @@
 }
 
 :root {
-  --bg-alabaster: #f7f5f0;
-  --bg-porcelain: #ffffff;
-  --bg-limestone: #efece4;
+  --bg-canvas: #f7f5f0;
+  --bg-surface: #ffffff;
+  --bg-warm: #efece4;
+  --bg-code: #171923;
   --ink-primary: #12131a;
-  --ink-secondary: #525666;
-  --accent-vermilion: #e8522e;
-  --accent-vermilion-ink: #b93515;
-  --accent-cobalt: #2353e8;
-  --accent-jade: #0a6e4f;
+  --ink-secondary: #4a4e5d;
+  --brand-blue: #2266ee;
+  --brand-blue-deep: #1b4db8;
+  --brand-blue-soft: #edf3fe;
+  --accent-orange: #c93d1b;
+  --accent-orange-hover: #b33415;
+  --accent-orange-bright: #d94b26;
+  --accent-orange-text: #b93515;
+  --accent-orange-soft: #fdf1ed;
+  --status-success: #0a6e4f;
+  --status-warning: #b7791f;
+  --status-warning-text: #8a5a12;
   --border-hairline: rgba(18, 19, 26, 0.09);
+  --border-input: rgba(18, 19, 26, 0.15);
 }
 
 html {
   scroll-behavior: auto;
-  background-color: var(--bg-alabaster);
+  background-color: var(--bg-canvas);
   color: var(--ink-primary);
   overflow-x: clip;
 }
 
 body {
   font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
-  background-color: var(--bg-alabaster);
+  background-color: var(--bg-canvas);
   color: var(--ink-primary);
   overflow-x: clip;
 }
 
-/* Architectural hairline drafting grid */
-.architectural-grid {
-  background-image:
-    linear-gradient(to right, rgba(18, 19, 26, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(18, 19, 26, 0.045) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-
+/* Subtle architectural hairline drafting grid */
 .architectural-grid-fine {
   background-image:
-    linear-gradient(to right, rgba(18, 19, 26, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(18, 19, 26, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(18, 19, 26, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 19, 26, 0.032) 1px, transparent 1px);
   background-size: 28px 28px;
-}
-
-/* Sunlit studio wash - atmospheric daylight without heavy blobs */
-.sunlit-wash {
-  background:
-    radial-gradient(65% 55% at 78% 18%, rgba(35, 83, 232, 0.08) 0%, rgba(35, 83, 232, 0) 70%),
-    radial-gradient(50% 45% at 18% 12%, rgba(232, 82, 46, 0.075) 0%, rgba(232, 82, 46, 0) 72%),
-    radial-gradient(60% 45% at 50% 85%, rgba(217, 138, 26, 0.05) 0%, rgba(217, 138, 26, 0) 75%);
 }
 
 /* Sculpted porcelain surface */
 .porcelain-card {
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid rgba(18, 19, 26, 0.09);
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--border-hairline);
   box-shadow:
     0 1px 2px rgba(18, 19, 26, 0.04),
     0 14px 36px -14px rgba(18, 19, 26, 0.08);
@@ -131,33 +125,19 @@ body {
 
 /* Fallback first, then backdrop-filter glass when supported */
 .porcelain-glass {
-  background: rgba(255, 255, 255, 0.95);
-  border: 1px solid rgba(18, 19, 26, 0.09);
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--border-hairline);
 }
 
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .porcelain-glass {
-    background: rgba(255, 255, 255, 0.86);
+    background: rgba(255, 255, 255, 0.88);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
   }
 }
 
-/* Editorial ink accent with solid readable fallback when background-clip:text is unsupported */
-.text-editorial-gradient {
-  color: #b93515;
-}
-
-@supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .text-editorial-gradient {
-    background: linear-gradient(120deg, #c93d1b 0%, #b93515 42%, #2353e8 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-}
-
-/* Tab panel smooth entrance replacing heavy framer-motion dependency */
+/* Tab panel smooth entrance */
 @keyframes tabFadeIn {
   from {
     opacity: 0;
@@ -171,23 +151,6 @@ body {
 
 .animate-tab-enter {
   animation: tabFadeIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* Pulse highlight when an example prompt populates the composer */
-@keyframes composerPulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(35, 83, 232, 0.32), 0 20px 50px -16px rgba(35, 83, 232, 0.14);
-  }
-  70% {
-    box-shadow: 0 0 0 10px rgba(35, 83, 232, 0), 0 20px 50px -16px rgba(35, 83, 232, 0.14);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(35, 83, 232, 0), 0 20px 50px -16px rgba(35, 83, 232, 0.12);
-  }
-}
-
-.composer-highlight {
-  animation: composerPulse 0.95s ease-out;
 }
 
 /* Accessible skip link */
@@ -215,8 +178,8 @@ body {
   clip: auto;
   padding: 0.5rem 1rem;
   border-radius: 9999px;
-  background-color: #12131a;
-  color: #ffffff;
+  background-color: var(--ink-primary);
+  color: var(--bg-surface);
   font-size: 13px;
   font-weight: 500;
   box-shadow: 0 22px 54px -16px rgba(18, 19, 26, 0.16);
@@ -224,11 +187,11 @@ body {
 
 /* Focus visible accessibility */
 :focus-visible {
-  outline: 2px solid #2353e8;
+  outline: 2px solid var(--brand-blue);
   outline-offset: 2px;
 }
 
-/* Defer offscreen style & layout work without shifting hero metrics */
+/* Defer offscreen style & layout work without unmounting anchor targets */
 .below-fold-defer > section {
   content-visibility: auto;
   contain-intrinsic-size: 1px 720px;

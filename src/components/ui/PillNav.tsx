@@ -311,7 +311,8 @@ const PillNav = ({
   }
   if (textColor) {
     vars['--pn-strong'] = textColor;
-    vars['--pn-text'] = `color-mix(in srgb, ${textColor} 64%, transparent)`;
+    // Preserve full AA legibility instead of compounding alpha down to ~50%
+    vars['--pn-text'] = textColor;
   }
   if (highlightColor) {
     vars['--pn-pill'] = highlightColor;
@@ -659,10 +660,21 @@ const PillNav = ({
       setCollapsed(next);
     };
     evaluate();
-    const observer = new ResizeObserver(evaluate);
+    let evalRaf = 0;
+    const scheduleEvaluate = () => {
+      if (evalRaf) return;
+      evalRaf = requestAnimationFrame(() => {
+        evalRaf = 0;
+        evaluate();
+      });
+    };
+    const observer = new ResizeObserver(scheduleEvaluate);
     if (root.parentElement) observer.observe(root.parentElement);
     observer.observe(measureEl);
-    return () => observer.disconnect();
+    return () => {
+      if (evalRaf) cancelAnimationFrame(evalRaf);
+      observer.disconnect();
+    };
   }, [collapse, collapsed, joined, hasLogo, size]);
 
   useLayoutEffect(() => {

@@ -301,7 +301,7 @@ export const ProjectWorkspace: React.FC = () => {
       </header>
 
       {error && (
-        <div className="bg-vermilion/10 border-b border-vermilion/25 px-4 py-2 text-[13px] text-[#B93515] flex items-center gap-2">
+        <div className="bg-vermilion-soft border-b border-vermilion/25 px-4 py-2 text-[13px] text-vermilion-text flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
         </div>
@@ -397,7 +397,7 @@ export const ProjectWorkspace: React.FC = () => {
                   type="submit"
                   disabled={refining || !instruction.trim()}
                   aria-label="Send refinement prompt"
-                  className="w-10 h-10 rounded-xl bg-[#C93D1B] text-porcelain flex items-center justify-center hover:bg-[#B33415] disabled:opacity-50 shrink-0"
+                  className="w-10 h-10 rounded-xl bg-vermilion text-porcelain flex items-center justify-center hover:bg-vermilion-hover disabled:bg-[#E8EBF2] disabled:text-graphite shrink-0"
                 >
                   {refining ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
@@ -471,7 +471,7 @@ export const ProjectWorkspace: React.FC = () => {
                 value={selectedFile.content}
                 onChange={(e) => handleFileEdit(e.target.value)}
                 spellCheck={false}
-                className="flex-1 min-h-[560px] w-full rounded-2xl bg-[#161822] text-[#EDF0F7] font-mono text-[13px] leading-relaxed p-5 focus:outline-none focus:ring-2 focus:ring-cobalt"
+                className="flex-1 min-h-[560px] w-full rounded-2xl bg-[#171923] text-white/95 font-mono text-[13px] leading-relaxed p-5 focus:outline-none focus:ring-2 focus:ring-cobalt"
               />
             </div>
           )}
@@ -493,7 +493,7 @@ export const ProjectWorkspace: React.FC = () => {
                     Accent Color
                   </label>
                   <div className="flex items-center gap-2.5 flex-wrap">
-                    {['#2353E8', '#E8522E', '#0F8A64', '#D98A1A', '#12131A'].map((hex) => (
+                    {['#2266EE', '#C93D1B', '#0A6E4F', '#B7791F', '#12131A'].map((hex) => (
                       <button
                         key={hex}
                         type="button"

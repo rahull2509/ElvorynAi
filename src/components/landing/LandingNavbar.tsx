@@ -136,7 +136,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
         {/* Desktop React Bits PillNav with elastic spring glide + clip-path ink inversion */}
         {isDesktopNav && (
           <div className="hidden lg:flex lg:flex-1 items-center justify-center px-4">
-            <Suspense fallback={<div className="h-10" aria-hidden="true" />}>
+            <Suspense fallback={<div className="h-10 min-w-[440px]" aria-hidden="true" />}>
               <PillNav
               items={pillItems}
               activeHref={`#${activeId}`}
@@ -156,27 +156,27 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
               stretch={0.55}
               intro={false}
               collapse="never"
-              barColor={scrolled ? 'rgba(255, 255, 255, 0.92)' : 'rgba(255, 255, 255, 0.16)'}
-              textColor={scrolled ? 'rgba(18, 19, 26, 0.78)' : 'rgba(255, 255, 255, 0.94)'}
+              barColor={scrolled ? 'rgba(255, 255, 255, 0.96)' : 'rgba(27, 77, 184, 0.42)'}
+              textColor={scrolled ? '#4A4E5D' : '#FFFFFF'}
               highlightColor={scrolled ? '#12131A' : '#FFFFFF'}
               highlightTextColor={scrolled ? '#FFFFFF' : '#12131A'}
               ariaLabel="Primary Navigation"
               style={
                 {
-                  '--pn-h': '40px',
-                  '--pn-inner': '32px',
+                  '--pn-h': '42px',
+                  '--pn-inner': '34px',
                   '--pn-pad': '4px',
-                  '--pn-x': '15px',
+                  '--pn-x': '16px',
                   '--pn-font': '13.5px',
                   '--pn-shadow': scrolled
                     ? '0 2px 10px -4px rgba(18, 19, 26, 0.08)'
-                    : '0 8px 24px -10px rgba(14, 52, 130, 0.24)',
+                    : '0 8px 24px -10px rgba(14, 42, 112, 0.28)',
                   '--pn-edge': scrolled
                     ? 'rgba(18, 19, 26, 0.08)'
-                    : 'rgba(255, 255, 255, 0.28)',
+                    : 'rgba(255, 255, 255, 0.30)',
                   '--pn-rim': scrolled
                     ? 'rgba(255, 255, 255, 0.9)'
-                    : 'rgba(255, 255, 255, 0.35)',
+                    : 'rgba(255, 255, 255, 0.32)',
                 } as React.CSSProperties
               }
             />
@@ -214,24 +214,26 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
               </Link>
               <MagneticButton
                 size="sm"
-                variant={scrolled ? 'primary' : 'secondary'}
+                variant={scrolled ? 'dark' : 'secondary'}
+                className="h-10"
                 onClick={onGetStarted}
               >
                 <span>New Project</span>
                 <ArrowRight
-                  className={clsx('w-3.5 h-3.5', scrolled ? 'text-[#FF8566]' : 'text-vermilion-text')}
+                  className={clsx('w-3.5 h-3.5', scrolled ? 'text-white' : 'text-vermilion-text')}
                 />
               </MagneticButton>
             </>
           ) : (
             <MagneticButton
               size="sm"
-              variant={scrolled ? 'primary' : 'secondary'}
+              variant={scrolled ? 'dark' : 'secondary'}
+              className="h-10"
               onClick={() => onOpenAuth('signup')}
             >
               <span>Sign Up</span>
               <ArrowRight
-                className={clsx('w-3.5 h-3.5', scrolled ? 'text-[#FF8566]' : 'text-vermilion-text')}
+                className={clsx('w-3.5 h-3.5', scrolled ? 'text-white' : 'text-vermilion-text')}
               />
             </MagneticButton>
           )}

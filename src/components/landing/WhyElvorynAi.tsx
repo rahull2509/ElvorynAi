@@ -49,15 +49,13 @@ export const WhyElvorynAi: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Editorial Manifesto + Interactive Workflow Toggle */}
           <div className="lg:col-span-5">
-            <span className="inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.16em] text-vermilion-text font-medium">
-              <span className="w-6 h-px bg-vermilion" />
+            <span className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-cobalt-deep">
+              <span className="w-6 h-px bg-cobalt" />
               Why ElvorynAi
             </span>
             <h2 className="mt-3 font-display font-semibold text-ink tracking-[-0.03em] leading-[1.07] text-[32px] sm:text-[44px]">
               Less setup.{' '}
-              <span className="font-serif italic font-normal text-cobalt">
-                More making.
-              </span>
+              <span className="text-cobalt">More making.</span>
             </h2>
             <p className="mt-4 text-[15.5px] leading-[1.68] text-graphite">
               Early ideas lose momentum in repetitive setup. ElvorynAi puts
@@ -68,7 +66,7 @@ export const WhyElvorynAi: React.FC = () => {
             {/* Qualitative Workflow Comparison */}
             <div className="mt-8 rounded-[24px] bg-porcelain border border-ink/[0.09] p-5 shadow-paper">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-graphite">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-graphite">
                   <Terminal className="w-3.5 h-3.5 text-cobalt" />
                   Workflow Comparison
                 </span>
@@ -113,7 +111,7 @@ export const WhyElvorynAi: React.FC = () => {
                     >
                       <span
                         className={clsx(
-                          'mt-0.5 w-5 h-5 rounded-full flex items-center justify-center shrink-0 font-mono text-[10px] font-semibold',
+                          'mt-0.5 w-5 h-5 rounded-full flex items-center justify-center shrink-0 text-[11px] font-semibold',
                           mode === 'elvoryn'
                             ? 'bg-jade/15 text-jade'
                             : 'bg-limestone text-graphite'
@@ -142,8 +140,8 @@ export const WhyElvorynAi: React.FC = () => {
                     <span className="font-mono text-[12px] text-graphite">
                       0{idx + 1}
                     </span>
-                    <span className="w-10 h-10 rounded-2xl bg-alabaster border border-ink/[0.08] flex items-center justify-center text-ink">
-                      <Icon className="w-4 h-4 text-vermilion-text" />
+                    <span className="w-10 h-10 rounded-2xl bg-cobalt-soft border border-cobalt/15 flex items-center justify-center text-cobalt-deep">
+                      <Icon className="w-4 h-4" />
                     </span>
                   </div>
                   <div>

@@ -39,7 +39,7 @@ export const ElvorynLogo: React.FC<ElvorynLogoProps> = ({
           width="33"
           height="33"
           rx="9"
-          fill={isLight ? 'rgba(255, 255, 255, 0.2)' : '#12131A'}
+          fill={isLight ? 'rgba(255, 255, 255, 0.22)' : '#12131A'}
           stroke={isLight ? 'rgba(255, 255, 255, 0.45)' : 'none'}
           strokeWidth={isLight ? '1.2' : '0'}
         />
@@ -51,13 +51,13 @@ export const ElvorynLogo: React.FC<ElvorynLogoProps> = ({
           cx="25.5"
           cy="18.5"
           r="2.75"
-          fill={isLight ? '#FFFFFF' : '#E8522E'}
+          fill={isLight ? '#FFFFFF' : '#D94B26'}
         />
       </svg>
       <span className="flex flex-col leading-none">
         <span
           className={clsx(
-            'font-display font-semibold tracking-tight transition-colors duration-200',
+            'font-display font-semibold tracking-tight',
             textClass,
             isLight ? 'text-white' : 'text-ink'
           )}
@@ -68,8 +68,8 @@ export const ElvorynLogo: React.FC<ElvorynLogoProps> = ({
         {showTagline && (
           <span
             className={clsx(
-              'mt-1 font-mono text-[10px] uppercase tracking-[0.16em]',
-              isLight ? 'text-white/75' : 'text-graphite'
+              'mt-1 text-[11px] font-medium uppercase tracking-[0.14em]',
+              isLight ? 'text-white/85' : 'text-graphite'
             )}
           >
             Application Studio

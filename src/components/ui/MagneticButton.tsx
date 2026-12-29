@@ -1,9 +1,8 @@
-import React, { useRef, useState } from 'react';
+import React from 'react';
 import { clsx } from 'clsx';
-import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 interface MagneticButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'accent' | 'ghost';
+  variant?: 'primary' | 'dark' | 'secondary' | 'accent' | 'ghost';
   size?: 'sm' | 'md' | 'lg';
   strength?: number;
 }
@@ -13,38 +12,20 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
   className,
   variant = 'primary',
   size = 'md',
-  strength = 0.18,
+  strength: _strength,
   disabled,
-  onMouseMove,
-  onMouseLeave,
   ...props
 }) => {
-  const ref = useRef<HTMLButtonElement>(null);
-  const reducedMotion = useReducedMotion();
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
-    onMouseMove?.(e);
-    if (disabled || reducedMotion || !ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    const dx = (e.clientX - (rect.left + rect.width / 2)) * strength;
-    const dy = (e.clientY - (rect.top + rect.height / 2)) * strength;
-    setOffset({ x: dx, y: dy });
-  };
-
-  const handleMouseLeave = (e: React.MouseEvent<HTMLButtonElement>) => {
-    onMouseLeave?.(e);
-    setOffset({ x: 0, y: 0 });
-  };
-
   const variantClasses = {
     primary:
-      'bg-ink text-porcelain hover:bg-[#1E202C] shadow-[0_1px_2px_rgba(18,19,26,0.12),0_10px_24px_-10px_rgba(18,19,26,0.35)]',
+      'bg-cobalt text-porcelain hover:bg-cobalt-deep shadow-[0_1px_2px_rgba(27,77,184,0.22),0_10px_24px_-10px_rgba(34,102,238,0.42)] disabled:bg-[#E8EBF2] disabled:text-graphite disabled:border disabled:border-ink/10 disabled:shadow-none',
+    dark:
+      'bg-ink text-porcelain hover:bg-[#1E202C] shadow-[0_1px_2px_rgba(18,19,26,0.12),0_10px_24px_-10px_rgba(18,19,26,0.35)] disabled:bg-[#E8EBF2] disabled:text-graphite disabled:border disabled:border-ink/10 disabled:shadow-none',
     accent:
-      'bg-[#C93D1B] text-porcelain hover:bg-[#B33415] shadow-[0_1px_2px_rgba(180,52,21,0.25),0_12px_28px_-10px_rgba(201,61,27,0.42)]',
+      'bg-vermilion text-porcelain hover:bg-vermilion-hover shadow-[0_1px_2px_rgba(179,52,21,0.22),0_12px_28px_-10px_rgba(201,61,27,0.38)] disabled:bg-[#E8EBF2] disabled:text-graphite disabled:border disabled:border-ink/10 disabled:shadow-none',
     secondary:
-      'bg-porcelain text-ink border border-ink/12 hover:border-ink/25 hover:bg-silk shadow-paper',
-    ghost: 'bg-transparent text-ink hover:bg-ink/[0.05]',
+      'bg-porcelain text-ink border border-ink/12 hover:border-ink/25 hover:bg-alabaster shadow-paper disabled:bg-[#E8EBF2] disabled:text-graphite disabled:shadow-none',
+    ghost: 'bg-transparent text-ink hover:bg-ink/[0.05] disabled:text-graphite',
   };
 
   const sizeClasses = {
@@ -55,23 +36,9 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
 
   return (
     <button
-      ref={ref}
       disabled={disabled}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={
-        reducedMotion
-          ? undefined
-          : {
-              transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
-              transition:
-                offset.x === 0 && offset.y === 0
-                  ? 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease'
-                  : 'transform 0.1s linear, background-color 0.2s ease, border-color 0.2s ease',
-            }
-      }
       className={clsx(
-        'inline-flex items-center justify-center gap-2 font-medium tracking-[-0.01em] whitespace-nowrap cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
+        'inline-flex items-center justify-center gap-2 font-medium tracking-[-0.01em] whitespace-nowrap transition-colors duration-200 cursor-pointer disabled:cursor-not-allowed',
         variantClasses[variant],
         sizeClasses[size],
         className

@@ -172,7 +172,7 @@ export const WorkspaceDashboard: React.FC = () => {
           {error && (
             <div
               role="alert"
-              className="mt-4 flex items-center gap-2 rounded-xl bg-vermilion/[0.08] border border-vermilion/25 px-3.5 py-2.5 text-[13px] text-[#B93515]"
+              className="mt-4 flex items-center gap-2 rounded-xl bg-vermilion-soft border border-vermilion/25 px-3.5 py-2.5 text-[13px] text-vermilion-text"
             >
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{error}</span>

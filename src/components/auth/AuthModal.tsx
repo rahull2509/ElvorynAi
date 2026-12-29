@@ -135,8 +135,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         </p>
 
         {pendingPrompt && (
-          <div className="mt-4 rounded-2xl bg-cobalt/[0.06] border border-cobalt/20 px-3.5 py-3">
-            <div className="flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-cobalt font-semibold mb-1">
+          <div className="mt-4 rounded-2xl bg-cobalt-soft border border-cobalt/20 px-3.5 py-3">
+            <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.12em] text-cobalt-deep font-semibold mb-1">
               <Sparkles className="w-3 h-3" />
               Ready to Build After Sign In
             </div>
@@ -207,7 +207,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           {error && (
             <div
               role="alert"
-              className="flex items-start gap-2 rounded-xl bg-vermilion/[0.08] border border-vermilion/25 px-3.5 py-2.5 text-[13px] text-[#A82D10]"
+              className="flex items-start gap-2 rounded-xl bg-vermilion-soft border border-vermilion/25 px-3.5 py-2.5 text-[13px] text-vermilion-text"
             >
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{error}</span>
@@ -217,7 +217,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           <button
             type="submit"
             disabled={submitting}
-            className="w-full h-11 rounded-full bg-ink text-porcelain font-medium text-[14px] hover:bg-[#1E202C] transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-60"
+            className="w-full h-11 rounded-full bg-cobalt text-porcelain font-medium text-[14px] hover:bg-cobalt-deep transition-colors inline-flex items-center justify-center gap-2 disabled:bg-[#E8EBF2] disabled:text-graphite"
           >
             {submitting ? (
               <>

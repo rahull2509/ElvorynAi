@@ -16,6 +16,7 @@ import { MagneticButton } from '../ui/MagneticButton';
 export const EXAMPLE_PROMPTS = [
   {
     label: 'Portfolio Site',
+    shortLabel: 'Portfolio',
     dotColor: '#12131A',
     icon: AppWindow,
     prompt:
@@ -23,21 +24,24 @@ export const EXAMPLE_PROMPTS = [
   },
   {
     label: 'Project Tracker',
-    dotColor: '#0F8A64',
+    shortLabel: 'Tracker',
+    dotColor: '#0A6E4F',
     icon: Layers,
     prompt:
       'Build a project management workspace with sprint progress cards, priority labels, status toggles, and quick task creation.',
   },
   {
     label: 'Analytics Dashboard',
-    dotColor: '#2353E8',
+    shortLabel: 'Analytics',
+    dotColor: '#2266EE',
     icon: BarChart3,
     prompt:
       'Build a SaaS analytics dashboard with workspace usage metrics, retention cards, latency watchlists, and report filtering.',
   },
   {
     label: 'Storefront',
-    dotColor: '#E8522E',
+    shortLabel: 'Storefront',
+    dotColor: '#D94B26',
     icon: ShoppingBag,
     prompt:
       'Create an ecommerce storefront with curated product listings, collection tabs, live search filtering, and quick product additions.',
@@ -124,7 +128,7 @@ export const PromptComposer: React.FC<PromptComposerProps> = ({
       <form
         onSubmit={handleSubmit}
         className={clsx(
-          'relative rounded-[26px] bg-white/95 backdrop-blur-xl transition-all duration-300',
+          'relative rounded-[24px] sm:rounded-[28px] bg-white/95 backdrop-blur-xl transition-all duration-300',
           'shadow-[0_26px_70px_-18px_rgba(18,36,96,0.28),0_2px_10px_rgba(18,19,26,0.06)]',
           highlighted
             ? 'ring-4 ring-white/85 border border-cobalt'
@@ -153,7 +157,7 @@ export const PromptComposer: React.FC<PromptComposerProps> = ({
         {error && (
           <div
             role="alert"
-            className="mx-5 sm:mx-6 mb-3 flex items-start gap-2 rounded-xl bg-vermilion/[0.08] border border-vermilion/25 px-3.5 py-2.5 text-[13px] text-[#B93515] text-left"
+            className="mx-5 sm:mx-6 mb-3 flex items-start gap-2 rounded-xl bg-vermilion-soft border border-vermilion/25 px-3.5 py-2.5 text-[13px] text-vermilion-text text-left"
           >
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{error}</span>
@@ -164,23 +168,23 @@ export const PromptComposer: React.FC<PromptComposerProps> = ({
         {isSubmitting && statusText && (
           <div
             role="status"
-            className="mx-5 sm:mx-6 mb-3 flex items-center gap-2.5 rounded-xl bg-cobalt/[0.07] border border-cobalt/20 px-3.5 py-2.5 text-[13px] font-medium text-cobalt text-left"
+            className="mx-5 sm:mx-6 mb-3 flex items-center gap-2.5 rounded-xl bg-cobalt-soft border border-cobalt/20 px-3.5 py-2.5 text-[13px] font-medium text-cobalt-deep text-left"
           >
             <Loader2 className="w-4 h-4 animate-spin shrink-0" />
             <span>{statusText}</span>
           </div>
         )}
 
-        {/* Bottom bar with Starter Prompts + Vermilion Start Building CTA */}
-        <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 pb-4 pt-2">
-          <div className="relative flex items-center gap-3" ref={menuRef}>
+        {/* Bottom bar with Starter Prompts + Accessible Accent CTA */}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-4 sm:px-5 pb-4 pt-2">
+          <div className="relative flex items-center gap-2.5" ref={menuRef}>
             <button
               type="button"
               disabled={isSubmitting}
               onClick={() => setStarterMenuOpen((o) => !o)}
               aria-label="Insert starter prompt template"
               aria-expanded={starterMenuOpen}
-              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-ink/12 bg-alabaster hover:bg-limestone text-[12.5px] font-medium text-ink transition-colors disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-full border border-ink/12 bg-alabaster hover:bg-limestone text-[13px] font-medium text-ink transition-colors disabled:opacity-50"
             >
               <Plus
                 className={clsx(
@@ -194,7 +198,7 @@ export const PromptComposer: React.FC<PromptComposerProps> = ({
             <button
               type="button"
               onClick={onExploreClick}
-              className="inline-flex items-center gap-1.5 text-[13px] font-medium text-graphite hover:text-ink transition-colors"
+              className="inline-flex items-center gap-1.5 h-10 px-2.5 rounded-full text-[13px] font-medium text-graphite hover:text-ink hover:bg-alabaster transition-colors"
             >
               <Compass className="w-3.5 h-3.5 text-cobalt" />
               <span>Explore Platform</span>
@@ -203,9 +207,9 @@ export const PromptComposer: React.FC<PromptComposerProps> = ({
             {starterMenuOpen && (
               <div
                 role="menu"
-                className="absolute left-0 bottom-11 z-30 w-64 rounded-2xl bg-white border border-ink/12 shadow-elevated p-2 text-left"
+                className="absolute left-0 bottom-12 z-30 w-64 rounded-2xl bg-white border border-ink/12 shadow-elevated p-2 text-left"
               >
-                <div className="px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-graphite">
+                <div className="px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-graphite">
                   Starter Blueprints
                 </div>
                 {EXAMPLE_PROMPTS.map((item) => {
@@ -231,13 +235,14 @@ export const PromptComposer: React.FC<PromptComposerProps> = ({
             )}
           </div>
 
-          <div className="flex items-center gap-3 ml-auto">
+          <div className="w-full sm:w-auto">
             <MagneticButton
               type="submit"
               variant="accent"
               size="md"
               disabled={!canSubmit}
               aria-label="Start Building"
+              className="w-full sm:w-auto"
             >
               {isSubmitting ? (
                 <>
@@ -255,8 +260,8 @@ export const PromptComposer: React.FC<PromptComposerProps> = ({
         </div>
       </form>
 
-      {/* Centered starter prompt suggestions */}
-      <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+      {/* Balanced starter prompt suggestions (2x2 on small mobile, single row on desktop) */}
+      <div className="mt-4 sm:mt-5 grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center gap-2 sm:gap-2.5">
         {EXAMPLE_PROMPTS.map((item) => {
           const Icon = item.icon;
           return (
@@ -268,14 +273,15 @@ export const PromptComposer: React.FC<PromptComposerProps> = ({
                 onChange(item.prompt);
                 ref.current?.focus();
               }}
-              className="group inline-flex items-center gap-2 rounded-full bg-white/95 hover:bg-white border border-ink/[0.08] hover:border-ink/25 px-4 py-2 text-[13px] font-medium text-ink shadow-[0_6px_18px_-6px_rgba(18,19,26,0.1)] hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-50"
+              className="group inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-white/95 hover:bg-white border border-ink/[0.08] hover:border-ink/25 px-3 sm:px-4 h-10 text-[12.5px] sm:text-[13px] font-medium text-ink shadow-[0_6px_18px_-6px_rgba(18,19,26,0.1)] hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-50"
             >
               <span
-                className="w-1.5 h-1.5 rounded-full"
+                className="w-1.5 h-1.5 rounded-full shrink-0"
                 style={{ backgroundColor: item.dotColor }}
               />
-              <Icon className="w-3.5 h-3.5 text-graphite group-hover:text-ink transition-colors" />
-              <span>{item.label}</span>
+              <Icon className="w-3.5 h-3.5 text-graphite group-hover:text-ink transition-colors shrink-0" />
+              <span className="sm:hidden">{item.shortLabel}</span>
+              <span className="hidden sm:inline">{item.label}</span>
             </button>
           );
         })}
